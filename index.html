@@ -1,2593 +1,1435 @@
 <!doctype html>
-
 <html lang="ru" data-theme="dark">
-
 <head>
-
   <meta charset="utf-8">
-
   <meta name="viewport" content="width=device-width, initial-scale=1">
-
   <meta name="theme-color" content="#0b1220">
-
   <meta name="description" content="START — личное пространство, проекты и ИИ-ассистент.">
-
   <meta property="og:title" content="START — личный сайт">
-
   <meta property="og:description" content="Мои проекты, идеи и ИИ-ассистент в одном месте.">
-
   <meta property="og:type" content="website">
-
   <title>START — личный сайт</title>
-
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='42' fill='%237cddc3'/%3E%3C/svg%3E">
-
   <style>
-
     :root{
-
       --bg:#0b1220;--bg2:#233c55;--panel:#121e31;--text:#f4f7fb;--muted:#aab8ca;
-
       --accent:#7cddc3;--accent2:#9db5ff;--line:#ffffff20;--shadow:0 12px 40px #00000055;
-
       --user-bg:#245448;--bot-bg:#1b2c40;
-
     }
-
     [data-theme="light"]{
-
       --bg:#f2f6fb;--bg2:#d3e3f5;--panel:#ffffff;--text:#101a2a;--muted:#5a6b80;
-
       --accent:#0e9d7c;--accent2:#3b5bdb;--line:#101a2a18;--shadow:0 12px 40px #3b5bdb1c;
-
       --user-bg:#0e9d7c;--bot-bg:#ffffff;
-
     }
-
     *{box-sizing:border-box}html{scroll-behavior:smooth}
-
     body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:radial-gradient(ellipse at 80% 0%,var(--bg2) 0,transparent 38%),var(--bg);color:var(--text);line-height:1.6;transition:background .4s,color .4s}
-
     a{color:inherit;text-decoration:none}.wrap{width:min(1080px,calc(100% - 40px));margin:auto}
-
     ::selection{background:var(--accent);color:#092019}
 
-
-
     /* ---------- Header ---------- */
-
     header{position:sticky;top:0;z-index:50;backdrop-filter:blur(14px);background:color-mix(in srgb,var(--bg) 72%,transparent);border-bottom:1px solid var(--line)}
-
     .header-in{display:flex;align-items:center;justify-content:space-between;padding:16px 0;gap:16px}
-
     .logo{font-weight:850;letter-spacing:.08em;font-size:20px}.logo span{color:var(--accent)}
-
     nav{display:flex;gap:22px;color:var(--muted);font-size:14px;flex-wrap:wrap}
-
     nav a{position:relative;padding:4px 0;transition:color .2s}
-
     nav a::after{content:"";position:absolute;left:0;bottom:0;width:0;height:2px;background:var(--accent);border-radius:2px;transition:width .25s}
-
     nav a:hover{color:var(--accent)}nav a:hover::after{width:100%}
-
     .header-actions{display:flex;gap:10px;align-items:center}
-
     .icon-btn{background:var(--panel);border:1px solid var(--line);color:var(--text);width:40px;height:40px;border-radius:12px;cursor:pointer;font-size:17px;display:grid;place-items:center;transition:.2s;position:relative}
-
     .icon-btn:hover,.icon-btn.active{border-color:var(--accent);transform:translateY(-1px)}
-
     .icon-btn.active{background:color-mix(in srgb,var(--accent) 16%,var(--panel));color:var(--accent)}
-
     .burger{display:none}
 
-
-
     /* ---------- Hero ---------- */
-
     .hero{padding:90px 0 80px;display:grid;grid-template-columns:1.2fr .8fr;gap:48px;align-items:center}
-
     .eyebrow{color:var(--accent);font-weight:750;text-transform:uppercase;letter-spacing:.16em;font-size:12px}
-
     h1{font-size:clamp(42px,7vw,76px);line-height:1.02;letter-spacing:-.05em;margin:18px 0}
-
     h1 .grad{background:linear-gradient(90deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent}
-
     .lead{font-size:18px;color:var(--muted);max-width:590px}
-
     .actions{display:flex;gap:14px;flex-wrap:wrap;margin-top:30px}
-
     .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 19px;border-radius:12px;font-weight:750;border:1px solid var(--line);transition:.2s;cursor:pointer;font-size:15px;color:var(--text);background:transparent}
-
     .btn.sm{padding:8px 13px;font-size:13px;border-radius:10px}
-
     .primary{background:var(--accent);color:#092019;border-color:var(--accent)}
-
     [data-theme="light"] .primary{color:#fff}
-
     .btn:hover{transform:translateY(-2px);box-shadow:var(--shadow)}
-
     .btn:active{transform:translateY(0)}
-
     .btn:disabled{opacity:.55;cursor:default;transform:none;box-shadow:none}
-
     .visual{min-height:340px;border:1px solid var(--line);border-radius:28px;background:linear-gradient(145deg,#1c3447,#111b2b 70%);padding:24px;position:relative;overflow:hidden}
-
     [data-theme="light"] .visual{background:linear-gradient(145deg,#dbeafe,#ffffff 70%)}
-
     .orb{position:absolute;width:210px;height:210px;border-radius:50%;background:linear-gradient(135deg,var(--accent),var(--accent2));right:12%;top:18%;box-shadow:0 0 90px color-mix(in srgb,var(--accent) 35%,transparent);animation:float 6s ease-in-out infinite;will-change:transform}
-
     .orb-ring{position:absolute;width:300px;height:300px;border:1px dashed var(--line);border-radius:50%;right:calc(12% - 45px);top:calc(18% - 45px);animation:spin 40s linear infinite}
-
     @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-16px)}}
-
     @keyframes spin{to{transform:rotate(360deg)}}
-
     .mini-card{position:absolute;left:24px;bottom:24px;background:#0b1423d9;border:1px solid var(--line);border-radius:16px;padding:16px 18px;backdrop-filter:blur(12px);animation:float 7s ease-in-out infinite reverse}
-
     [data-theme="light"] .mini-card{background:#ffffffe6}
-
     .mini-card strong{display:block;font-size:24px}.mini-card small{color:var(--muted)}
 
-
-
     /* ---------- Sections ---------- */
-
     section{padding:56px 0}
-
     .section-title{font-size:30px;letter-spacing:-.03em;margin:0 0 10px}.sub{color:var(--muted);margin:0 0 26px}
-
     .reveal{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s ease}
-
     .reveal.visible{opacity:1;transform:none}
 
-
-
     .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-
     .card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:24px;transition:.25s;position:relative;overflow:hidden;cursor:pointer;text-align:left;width:100%;font:inherit;color:inherit}
-
     .card::before{content:"";position:absolute;inset:0;background:linear-gradient(135deg,color-mix(in srgb,var(--accent) 14%,transparent),transparent 60%);opacity:0;transition:opacity .3s}
-
     .card:hover{transform:translateY(-6px);border-color:color-mix(in srgb,var(--accent) 55%,var(--line));box-shadow:var(--shadow)}
-
     .card:hover::before{opacity:1}
-
     .card.active{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent),var(--shadow)}
-
     .card.active::before{opacity:1}
-
     .card-top{display:flex;align-items:center;justify-content:space-between;gap:12px}
-
     .icon{font-size:26px}
-
     .count-badge{background:color-mix(in srgb,var(--accent) 16%,transparent);border:1px solid color-mix(in srgb,var(--accent) 40%,transparent);color:var(--accent);font-size:12px;font-weight:750;padding:3px 10px;border-radius:999px}
-
     .card h3{margin:12px 0 6px}.card p{color:var(--muted);margin:0}
-
     .card-cta{display:inline-flex;align-items:center;gap:6px;margin-top:14px;font-size:13px;font-weight:700;color:var(--accent)}
 
-
-
     /* ---------- Workspace Panel ---------- */
-
     .workspace{margin-top:22px;background:var(--panel);border:1px solid color-mix(in srgb,var(--accent) 30%,var(--line));border-radius:22px;padding:24px;box-shadow:var(--shadow);animation:pop .25s ease}
-
     .workspace-head{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;flex-wrap:wrap;padding-bottom:16px;border-bottom:1px solid var(--line)}
-
     .workspace-head h3{margin:4px 0 4px;font-size:22px}
-
     .workspace-head p{margin:0;color:var(--muted);font-size:14px}
-
     .workspace-actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
-
     .tab-pill{background:transparent;border:1px solid var(--line);color:var(--muted);padding:7px 13px;border-radius:999px;font:inherit;font-size:13px;font-weight:650;cursor:pointer;transition:.2s}
-
     .tab-pill:hover{color:var(--text);border-color:var(--accent)}
-
     .tab-pill.active{background:color-mix(in srgb,var(--accent) 18%,transparent);border-color:var(--accent);color:var(--accent)}
-
     .close-btn{background:transparent;border:1px solid var(--line);color:var(--muted);width:36px;height:36px;border-radius:10px;cursor:pointer;font-size:16px;transition:.2s}
-
     .close-btn:hover{color:var(--text);border-color:var(--accent)}
 
-
-
     .item-form{display:grid;grid-template-columns:1fr 1.4fr auto;gap:10px;margin-top:18px}
-
     .field-input{width:100%;background:color-mix(in srgb,var(--bg) 65%,transparent);color:var(--text);border:1px solid var(--line);border-radius:12px;padding:12px 14px;font:inherit;transition:border-color .2s,outline-color .2s}
-
     .field-input:focus{outline:2px solid var(--accent);border-color:transparent}
 
-
-
     .items-list{display:flex;flex-direction:column;gap:10px;margin-top:18px}
-
     .item-row{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;background:color-mix(in srgb,var(--bg) 45%,var(--panel));border:1px solid var(--line);border-radius:14px;padding:14px 16px;transition:.2s}
-
     .item-row:hover{border-color:color-mix(in srgb,var(--accent) 35%,var(--line))}
-
     .item-main{display:flex;align-items:flex-start;gap:12px;min-width:0;flex:1}
-
     .item-check{margin-top:4px;width:18px;height:18px;accent-color:var(--accent);cursor:pointer;flex-shrink:0}
-
     .item-title{font-weight:700;font-size:15px;overflow-wrap:anywhere}
-
     .item-row.done .item-title{text-decoration:line-through;color:var(--muted)}
-
     .item-note{color:var(--muted);font-size:13px;margin-top:3px;overflow-wrap:anywhere;white-space:pre-wrap}
-
     .item-btns{display:flex;gap:8px;flex-wrap:wrap;flex-shrink:0}
-
     .empty-state{text-align:center;padding:28px 16px;color:var(--muted);border:1px dashed var(--line);border-radius:14px;margin-top:18px}
 
-
-
     /* ---------- Chat ---------- */
-
     .ai-panel{background:linear-gradient(145deg,#142b36,#121e31 70%);border:1px solid color-mix(in srgb,var(--accent) 28%,var(--line));border-radius:22px;padding:22px;box-shadow:var(--shadow)}
-
     [data-theme="light"] .ai-panel{background:linear-gradient(145deg,#e8f4f0,#ffffff 70%)}
-
     .ai-top-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:12px;padding-bottom:12px;border-bottom:1px solid var(--line)}
-
     .plan-pill{display:inline-flex;align-items:center;gap:8px;background:color-mix(in srgb,var(--accent) 14%,transparent);border:1px solid color-mix(in srgb,var(--accent) 38%,var(--line));color:var(--accent);padding:6px 12px;border-radius:999px;font-size:12px;font-weight:750}
-
     .ai-meta-controls{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:12px;color:var(--muted)}
-
     .chat-log{height:320px;overflow-y:auto;display:flex;flex-direction:column;gap:12px;padding:12px 4px;margin-bottom:14px;scrollbar-width:thin;scrollbar-color:var(--accent) transparent}
-
     .chat-log::-webkit-scrollbar{width:6px}.chat-log::-webkit-scrollbar-thumb{background:var(--accent);border-radius:3px}
-
     .bubble{max-width:88%;padding:12px 15px;border-radius:16px;white-space:pre-wrap;overflow-wrap:anywhere;animation:pop .25s ease;line-height:1.5}
-
     @keyframes pop{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
-
     .bot{background:var(--bot-bg);border:1px solid var(--line);align-self:flex-start;border-bottom-left-radius:4px}
-
     .bot a{color:var(--accent);text-decoration:underline;text-underline-offset:3px;word-break:break-word}
-
     .bot a:hover{opacity:.85}
-
     .user{background:var(--user-bg);color:#f4fffb;align-self:flex-end;border-bottom-right-radius:4px}
-
     [data-theme="light"] .user{color:#fff}
-
     .bubble-row{display:flex;flex-direction:column;max-width:88%;align-self:flex-start}
-
     .bubble-row.user-row{align-self:flex-end;align-items:flex-end}
-
     .copy-btn{background:none;border:none;color:var(--muted);font-size:11px;cursor:pointer;padding:3px 6px;border-radius:6px;opacity:0;transition:.2s}
-
     .bubble-row:hover .copy-btn{opacity:1}
-
     .copy-btn:hover{color:var(--accent);background:var(--line)}
-
     .typing{display:flex;gap:5px;padding:14px 16px;background:var(--bot-bg);border:1px solid var(--line);border-radius:16px;align-self:flex-start;border-bottom-left-radius:4px}
-
     .typing i{width:7px;height:7px;border-radius:50%;background:var(--muted);animation:blink 1.2s infinite}
-
     .typing i:nth-child(2){animation-delay:.2s}.typing i:nth-child(3){animation-delay:.4s}
-
     @keyframes blink{0%,80%,100%{opacity:.25;transform:translateY(0)}40%{opacity:1;transform:translateY(-4px)}}
-
     .quick-prompts{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
-
     .chip-btn{background:color-mix(in srgb,var(--bg) 55%,transparent);border:1px solid var(--line);color:var(--muted);font-size:12px;padding:6px 12px;border-radius:999px;cursor:pointer;transition:.2s;font-family:inherit}
-
     .chip-btn:hover{border-color:var(--accent);color:var(--text);transform:translateY(-1px)}
-
     .chip-btn:disabled{opacity:.5;cursor:default;transform:none}
-
     .chat-form{display:flex;gap:10px}
-
     .chat-form input{flex:1;min-width:0;background:color-mix(in srgb,var(--bg) 65%,transparent);color:var(--text);border:1px solid var(--line);border-radius:12px;padding:14px;font:inherit;transition:border-color .2s,outline-color .2s}
-
     .chat-form input:focus{outline:2px solid var(--accent);border-color:transparent}
-
     .chat-toolbar{display:flex;justify-content:space-between;align-items:center;margin:8px 2px 0;gap:10px}
-
     .hint,.status{font-size:13px;color:var(--muted)}.status{min-height:20px}
-
     .link-btn{background:none;border:none;color:var(--muted);font-size:13px;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
-
     .link-btn:hover{color:var(--accent)}
-
     .char-count{font-size:12px;color:var(--muted);text-align:right;margin-top:4px}
 
-
-
     /* ---------- AI Subscriptions ---------- */
-
     .plans-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-
     .plan-card{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:24px;display:flex;flex-direction:column;justify-content:space-between;gap:20px;transition:.25s;position:relative}
-
     .plan-card:hover{transform:translateY(-4px);border-color:color-mix(in srgb,var(--accent) 45%,var(--line));box-shadow:var(--shadow)}
-
     .plan-card.current{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent),var(--shadow)}
-
     .plan-card.popular{background:linear-gradient(160deg,color-mix(in srgb,var(--accent) 12%,var(--panel)),var(--panel) 65%)}
-
     .plan-header{display:flex;align-items:center;justify-content:space-between;gap:10px}
-
     .plan-badge{font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.08em;padding:4px 10px;border-radius:999px;background:color-mix(in srgb,var(--accent2) 18%,transparent);color:var(--accent2);border:1px solid color-mix(in srgb,var(--accent2) 35%,transparent)}
-
     .plan-card.current .plan-badge{background:color-mix(in srgb,var(--accent) 20%,transparent);color:var(--accent);border-color:color-mix(in srgb,var(--accent) 45%,transparent)}
-
     .plan-name{margin:12px 0 6px;font-size:21px}
-
     .plan-price{font-size:28px;font-weight:850;letter-spacing:-.03em;margin:4px 0 8px}
-
     .plan-price span{font-size:13px;font-weight:500;color:var(--muted)}
-
     .plan-desc{color:var(--muted);font-size:14px;margin:0 0 14px}
-
     .plan-features{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:8px;font-size:13px;color:var(--text)}
-
     .plan-features li::before{content:"✓ ";color:var(--accent);font-weight:800;margin-right:4px}
+    .plan-lock-note{font-size:12px;color:var(--muted);margin-top:8px;text-align:center}
 
-
-
-    /* ---------- Settings Modal / Drawer ---------- */
-
+    /* ---------- Modals (Settings & Checkout) ---------- */
     .modal-backdrop{position:fixed;inset:0;z-index:80;background:#040811b8;backdrop-filter:blur(8px);display:flex;align-items:center;justify-content:center;padding:18px;animation:fadeIn .18s ease}
-
     .modal-backdrop[hidden]{display:none}
-
     @keyframes fadeIn{from{opacity:0}to{opacity:1}}
-
     .modal-card{width:min(600px,100%);max-height:90vh;overflow-y:auto;background:var(--panel);border:1px solid color-mix(in srgb,var(--accent) 32%,var(--line));border-radius:22px;padding:24px;box-shadow:var(--shadow);animation:pop .2s ease}
-
     .modal-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-bottom:14px;border-bottom:1px solid var(--line)}
-
     .modal-head h3{margin:0;font-size:20px}
-
     .settings-group{margin-top:18px;display:flex;flex-direction:column;gap:14px}
-
     .setting-row{display:flex;align-items:center;justify-content:space-between;gap:16px;background:color-mix(in srgb,var(--bg) 45%,var(--panel));border:1px solid var(--line);border-radius:14px;padding:14px 16px}
-
     .setting-row.col{flex-direction:column;align-items:stretch}
-
-    .setting-row.owner-box{border-color:color-mix(in srgb,var(--accent) 42%,var(--line));background:linear-gradient(145deg,color-mix(in srgb,var(--accent) 10%,var(--panel)),color-mix(in srgb,var(--bg) 45%,var(--panel)))}
-
-    .owner-row-form{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
-
-    .owner-row-form input{flex:1;min-width:140px}
-
-    .owner-tag{display:inline-flex;align-items:center;gap:6px;padding:3px 9px;border-radius:999px;font-size:11px;font-weight:800;background:color-mix(in srgb,var(--accent) 18%,transparent);color:var(--accent);border:1px solid color-mix(in srgb,var(--accent) 45%,transparent)}
-
+    .setting-row.dev-box{border-color:color-mix(in srgb,var(--accent) 42%,var(--line));background:linear-gradient(145deg,color-mix(in srgb,var(--accent) 10%,var(--panel)),color-mix(in srgb,var(--bg) 45%,var(--panel)))}
+    .dev-row-form{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+    .dev-row-form input{flex:1;min-width:140px}
+    .dev-tag{display:inline-flex;align-items:center;gap:6px;padding:3px 9px;border-radius:999px;font-size:11px;font-weight:800;background:color-mix(in srgb,var(--accent) 18%,transparent);color:var(--accent);border:1px solid color-mix(in srgb,var(--accent) 45%,transparent)}
     .setting-title{font-weight:700;font-size:14px}
-
     .setting-sub{color:var(--muted);font-size:12px;margin-top:2px}
-
     .seg-group{display:flex;gap:8px;flex-wrap:wrap}
-
     .seg-btn{background:transparent;border:1px solid var(--line);color:var(--muted);padding:7px 12px;border-radius:10px;font:inherit;font-size:13px;font-weight:650;cursor:pointer;transition:.2s}
-
     .seg-btn:hover{color:var(--text);border-color:var(--accent)}
-
     .seg-btn.active{background:color-mix(in srgb,var(--accent) 18%,transparent);border-color:var(--accent);color:var(--accent)}
-
     .toggle-switch{display:inline-flex;align-items:center;gap:8px;cursor:pointer;font-size:13px;font-weight:700;color:var(--text)}
-
     .toggle-switch input{width:18px;height:18px;accent-color:var(--accent);cursor:pointer}
-
     .modal-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:20px;padding-top:14px;border-top:1px solid var(--line)}
 
-
+    .pay-summary{background:color-mix(in srgb,var(--bg) 50%,var(--panel));border:1px solid var(--line);border-radius:14px;padding:16px;margin-top:14px}
+    .pay-summary-top{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
+    .pay-summary-price{font-size:24px;font-weight:850;color:var(--accent)}
 
     .cta{background:linear-gradient(110deg,#173d42,#1c2d49);border:1px solid var(--line);border-radius:24px;padding:34px;display:flex;align-items:center;justify-content:space-between;gap:20px}
-
     [data-theme="light"] .cta{background:linear-gradient(110deg,#d8f3ec,#dbe4ff)}
-
     footer{padding:30px 0 42px;color:var(--muted);font-size:13px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 
-
-
     #toTop{position:fixed;right:22px;bottom:22px;width:44px;height:44px;border-radius:50%;background:var(--accent);color:#092019;border:none;font-size:20px;cursor:pointer;opacity:0;pointer-events:none;transition:.3s;z-index:40;box-shadow:var(--shadow)}
-
     [data-theme="light"] #toTop{color:#fff}
-
     #toTop.show{opacity:1;pointer-events:auto}
-
     #toTop:hover{transform:translateY(-3px)}
 
-
-
     @media(max-width:920px){
-
       .plans-grid{grid-template-columns:1fr}
-
     }
-
     @media(max-width:860px){
-
       .item-form{grid-template-columns:1fr}
-
     }
-
     @media(max-width:760px){
-
       nav{position:fixed;inset:64px 16px auto;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px;flex-direction:column;gap:4px;box-shadow:var(--shadow);opacity:0;pointer-events:none;transform:translateY(-8px);transition:.25s;z-index:49}
-
       nav.open{opacity:1;pointer-events:auto;transform:none}
-
       nav a{padding:10px 12px;border-radius:10px}
-
       nav a:hover{background:var(--line)}
-
       .burger{display:grid}
-
       .hero{grid-template-columns:1fr;padding:52px 0}.visual{min-height:250px}
-
       .cards{grid-template-columns:1fr}.cta{align-items:flex-start;flex-direction:column}
-
       .item-row{flex-direction:column}
-
       .chat-form{flex-direction:column}.chat-form .btn{width:100%}
-
       .bubble{max-width:95%}.bubble-row{max-width:95%}
-
     }
-
     @media(max-width:430px){.wrap{width:min(100% - 28px,1080px)}.chat-log{height:280px}}
-
   </style>
-
 </head>
-
 <body>
-
   <header>
-
     <div class="wrap header-in">
-
       <a class="logo" href="#home">START<span>.</span></a>
-
       <nav id="mainNav" aria-label="Основная навигация">
-
         <a href="#home">Главная</a>
-
         <a href="#projects">Мои проекты</a>
-
         <a href="#assistant">ИИ-ассистент</a>
-
         <a href="#subscriptions">Тарифы ИИ</a>
-
         <a href="#contact">Контакты</a>
-
       </nav>
-
       <div class="header-actions">
-
-        <button class="icon-btn" id="settingsOpenBtn" title="Настройки сайта" aria-label="Открыть настройки сайта">⚙️</button>
-
+        <button class="icon-btn" id="settingsOpenBtn" title="Настройки и режим разработчика" aria-label="Открыть настройки сайта">⚙️</button>
         <button class="icon-btn" id="themeToggle" title="Сменить тему" aria-label="Сменить тему">🌙</button>
-
         <button class="icon-btn burger" id="burger" title="Меню" aria-label="Открыть меню">☰</button>
-
       </div>
-
     </div>
-
   </header>
 
-
-
   <main>
-
     <section class="hero wrap" id="home">
-
       <div>
-
         <div class="eyebrow">Личное пространство · Большие идеи</div>
-
         <h1>Превращай<br>идеи в <span class="grad">действия.</span></h1>
-
         <p class="lead">Добро пожаловать на START — место для моих проектов, идей и полезных инструментов.</p>
-
         <div class="actions">
-
           <a class="btn primary" href="#projects">Мои проекты</a>
-
           <a class="btn" href="#assistant">Попробовать ИИ</a>
-
-          <button class="btn" type="button" id="heroSettingsBtn">⚙️ Настройки</button>
-
+          <button class="btn" type="button" id="heroSettingsBtn">⚙️ Режим разработчика</button>
         </div>
-
       </div>
-
       <div class="visual" aria-label="Абстрактная иллюстрация">
-
         <div class="orb-ring"></div>
-
         <div class="orb" id="orb"></div>
-
-        <div class="mini-card"><strong id="heroPlanBadge">START / FREE</strong><small id="heroPlanSub">Начни с простой идеи</small></div>
-
+        <div class="mini-card"><strong id="heroPlanBadge">START / FREE</strong><small id="heroPlanSub">Базовый доступ для гостя</small></div>
       </div>
-
     </section>
-
-
 
     <section class="wrap reveal" id="projects">
-
       <h2 class="section-title">Мои проекты</h2>
-
       <p class="sub">Нажми на любой раздел, чтобы добавлять записи, отмечать прогресс и разбирать задачи с ИИ.</p>
-
       <div class="cards" id="sectionCards">
-
         <button class="card" type="button" data-section="ideas">
-
           <div class="card-top"><span class="icon">✦</span><span class="count-badge" id="count-ideas">0</span></div>
-
           <h3>Новые идеи</h3>
-
           <p>Место для задумок и планов, которые постепенно становятся реальностью.</p>
-
           <span class="card-cta">Открыть раздел →</span>
-
         </button>
-
         <button class="card" type="button" data-section="dev">
-
           <div class="card-top"><span class="icon">⚡</span><span class="count-badge" id="count-dev">0</span></div>
-
           <h3>Разработка</h3>
-
           <p>Сайты, инструменты и цифровые проекты.</p>
-
           <span class="card-cta">Открыть раздел →</span>
-
         </button>
-
         <button class="card" type="button" data-section="experiments">
-
           <div class="card-top"><span class="icon">◈</span><span class="count-badge" id="count-experiments">0</span></div>
-
           <h3>Эксперименты</h3>
-
           <p>Проверка интересных технологий и полезных решений.</p>
-
           <span class="card-cta">Открыть раздел →</span>
-
         </button>
-
       </div>
-
-
 
       <div class="workspace" id="workspacePanel" hidden>
-
         <div class="workspace-head">
-
           <div>
-
             <div class="eyebrow" id="wsEyebrow">Раздел</div>
-
             <h3 id="wsTitle">Новые идеи</h3>
-
             <p id="wsDesc">Описание раздела</p>
-
           </div>
-
           <div class="workspace-actions">
-
             <button class="tab-pill active" type="button" data-ws-tab="ideas">✦ Идеи</button>
-
             <button class="tab-pill" type="button" data-ws-tab="dev">⚡ Разработка</button>
-
             <button class="tab-pill" type="button" data-ws-tab="experiments">◈ Эксперименты</button>
-
             <button class="close-btn" type="button" id="closeWorkspace" title="Свернуть панель" aria-label="Свернуть панель">✕</button>
-
           </div>
-
         </div>
-
-
 
         <form class="item-form" id="itemForm">
-
           <input class="field-input" id="itemTitleInput" type="text" maxlength="160" placeholder="Название идеи, проекта или эксперимента..." required>
-
           <input class="field-input" id="itemNoteInput" type="text" maxlength="400" placeholder="Краткая заметка или цель (необязательно)">
-
           <button class="btn primary" type="submit">Добавить</button>
-
         </form>
-
-
 
         <div id="itemsContainer"></div>
-
       </div>
-
     </section>
-
-
 
     <section class="wrap reveal" id="assistant">
-
       <h2 class="section-title">ИИ-ассистент START</h2>
-
       <p class="sub">Задай вопрос — ассистент ответит прямо на сайте и при необходимости найдёт свежую информацию в сети.</p>
-
       <div class="ai-panel">
-
         <div class="ai-top-bar">
-
-          <span class="plan-pill" id="activePlanChip">Тариф: START Free</span>
-
+          <span class="plan-pill" id="activePlanChip">Тариф: START Free (Гость)</span>
           <div class="ai-meta-controls">
-
             <span id="quotaInfo">Лимит сессии: 0 / 15 запросов</span>
-
-            <a class="link-btn" href="#subscriptions">Сменить тариф</a>
-
+            <a class="link-btn" href="#subscriptions">Тарифы</a>
           </div>
-
         </div>
-
         <div class="chat-log" id="chatLog" aria-live="polite"></div>
-
         <div class="quick-prompts" id="quickPrompts">
-
           <button class="chip-btn" type="button" data-prompt="Какие главные новости в мире технологий сегодня?">🌐 Новости технологий</button>
-
           <button class="chip-btn" type="button" data-prompt="Предложи 3 идеи простого пет-проекта на выходных">💡 Идеи для проекта</button>
-
           <button class="chip-btn" type="button" data-prompt="Найди актуальную версию Node.js LTS и кратко расскажи, что нового">🔎 Проверить версию Node.js</button>
-
         </div>
-
         <form class="chat-form" id="chatForm">
-
           <div style="flex:1;min-width:0">
-
             <input id="messageInput" type="text" maxlength="2000" placeholder="Напиши свой вопрос..." autocomplete="off" required>
-
             <div class="char-count" id="charCount">0 / 2000</div>
-
           </div>
-
           <button class="btn primary" id="sendButton" type="submit">Отправить</button>
-
         </form>
-
         <div class="chat-toolbar">
-
           <span class="status" id="chatStatus" role="status"></span>
-
           <button class="link-btn" id="clearChat" type="button">Очистить чат</button>
-
         </div>
-
-        <p class="hint">Ассистент работает на Cloudflare Workers AI с веб-поиском. История диалога сохраняется в вашем браузере.</p>
-
+        <p class="hint">Для гостей действует базовый тариф Free. Расширенные тарифы Pro и Studio платные (бесплатны только в режиме разработчика).</p>
       </div>
-
     </section>
-
-
 
     <section class="wrap reveal" id="subscriptions">
-
-      <h2 class="section-title">Вариации подписки на ИИ</h2>
-
-      <p class="sub">Выбери подходящий уровень ассистента под свои задачи — переключение применяется сразу в интерфейсе и сохраняется в браузере.</p>
-
+      <h2 class="section-title">Подписка на ИИ</h2>
+      <p class="sub">Для гостей доступ к Pro и Studio оформляется по платной подписке. В режиме разработчика все тарифы доступны бесплатно.</p>
       <div class="plans-grid" id="plansGrid">
-
         <article class="plan-card" data-plan="free">
-
           <div>
-
             <div class="plan-header">
-
               <span class="eyebrow">Базовый доступ</span>
-
-              <span class="plan-badge" data-plan-badge="free">Выбрать</span>
-
+              <span class="plan-badge" data-plan-badge="free">Активен</span>
             </div>
-
             <h3 class="plan-name">START Free</h3>
-
             <div class="plan-price">0 ₽ <span>/ навсегда</span></div>
-
-            <p class="plan-desc">Для быстрых вопросов, заметок и знакомства с ассистентом.</p>
-
+            <p class="plan-desc">Бесплатный базовый доступ для всех посетителей сайта.</p>
             <ul class="plan-features">
-
               <li>До 15 сообщений за сессию</li>
-
               <li>Быстрые ответы на базе Llama 3.1 Fast</li>
-
               <li>Веб-поиск по ключевым запросам</li>
-
-              <li>Разбор идей из «Моих проектов»</li>
-
+              <li>Работа с разделами «Моих проектов»</li>
             </ul>
-
           </div>
-
-          <button class="btn" type="button" data-select-plan="free">Активировать Free</button>
-
+          <div>
+            <button class="btn" style="width:100%" type="button" data-select-plan="free">Текущий тариф ✓</button>
+          </div>
         </article>
-
-
 
         <article class="plan-card popular" data-plan="pro">
-
           <div>
-
             <div class="plan-header">
-
-              <span class="eyebrow">Оптимальный</span>
-
-              <span class="plan-badge" data-plan-badge="pro">Популярный</span>
-
+              <span class="eyebrow">Платная подписка</span>
+              <span class="plan-badge" data-plan-badge="pro">490 ₽ / мес</span>
             </div>
-
             <h3 class="plan-name">START Pro</h3>
-
-            <div class="plan-price">490 ₽ <span>/ мес</span></div>
-
-            <p class="plan-desc">Для регулярной работы над проектами, кодом и планами задач.</p>
-
+            <div class="plan-price" data-plan-price="pro">490 ₽ <span>/ мес</span></div>
+            <p class="plan-desc">Расширенный лимит и приоритетная работа над проектами.</p>
             <ul class="plan-features">
-
               <li>До 100 сообщений за сессию</li>
-
               <li>Расширенный контекст диалога и разбор кода</li>
-
               <li>Приоритетный веб-поиск актуальных данных</li>
-
               <li>Быстрый разбор задач из всех разделов</li>
-
             </ul>
-
           </div>
-
-          <button class="btn primary" type="button" data-select-plan="pro">Подключить Pro</button>
-
+          <div>
+            <button class="btn primary" style="width:100%" type="button" data-select-plan="pro">Оформить за 490 ₽/мес</button>
+            <div class="plan-lock-note" data-plan-note="pro">Требуется оплата подписки</div>
+          </div>
         </article>
-
-
 
         <article class="plan-card" data-plan="studio">
-
           <div>
-
             <div class="plan-header">
-
-              <span class="eyebrow">Максимум возможностей</span>
-
-              <span class="plan-badge" data-plan-badge="studio">Для проектов</span>
-
+              <span class="eyebrow">Максимальный доступ</span>
+              <span class="plan-badge" data-plan-badge="studio">1 290 ₽ / мес</span>
             </div>
-
             <h3 class="plan-name">START Studio</h3>
-
-            <div class="plan-price">1 290 ₽ <span>/ мес</span></div>
-
-            <p class="plan-desc">Для активной разработки, экспериментов и глубоких разборов.</p>
-
+            <div class="plan-price" data-plan-price="studio">1 290 ₽ <span>/ мес</span></div>
+            <p class="plan-desc">Безлимитный режим для глубокой разработки и экспериментов.</p>
             <ul class="plan-features">
-
-              <li>Безлимитный счётчик в текущей сессии</li>
-
+              <li>Безлимитные запросы без ограничений</li>
               <li>Глубокая проработка идей, ТЗ и архитектур</li>
-
               <li>Максимальный фокус на деталях и шагах</li>
-
               <li>Ранний доступ к новым инструментам START</li>
-
             </ul>
-
           </div>
-
-          <button class="btn" type="button" data-select-plan="studio">Подключить Studio</button>
-
+          <div>
+            <button class="btn" style="width:100%" type="button" data-select-plan="studio">Оформить за 1 290 ₽/мес</button>
+            <div class="plan-lock-note" data-plan-note="studio">Требуется оплата подписки</div>
+          </div>
         </article>
-
       </div>
-
     </section>
-
-
 
     <section class="wrap reveal" id="contact">
-
       <div class="cta"><div><div class="eyebrow">Связь</div><h2 style="margin:6px 0 0">Есть идея? Давай воплотим.</h2></div><a class="btn primary" href="mailto:hello@example.com">Написать</a></div>
-
     </section>
-
   </main>
 
-
-
   <footer class="wrap">
-
     <span>© 2026 START. Личный сайт.</span>
-
-    <span><button class="link-btn" type="button" id="footerSettingsBtn">Настройки</button> · Сделано с нуля ✦</span>
-
+    <span><button class="link-btn" type="button" id="footerSettingsBtn">Настройки и режим разработчика</button> · Сделано с нуля ✦</span>
   </footer>
-
   <button id="toTop" title="Наверх" aria-label="Наверх">↑</button>
 
-
-
-  <!-- ---------- Модальное окно настроек сайта ---------- -->
-
-  <div class="modal-backdrop" id="settingsModal" hidden role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
-
+  <!-- ---------- Модальное окно оплаты для гостя ---------- -->
+  <div class="modal-backdrop" id="payModal" hidden role="dialog" aria-modal="true" aria-labelledby="payTitle">
     <div class="modal-card">
-
       <div class="modal-head">
-
-        <h3 id="settingsTitle">⚙️ Настройки сайта</h3>
-
-        <button class="close-btn" type="button" id="settingsCloseBtn" aria-label="Закрыть настройки">✕</button>
-
+        <h3 id="payTitle">💳 Оформление платной подписки</h3>
+        <button class="close-btn" type="button" id="payCloseBtn" aria-label="Закрыть окно оплаты">✕</button>
       </div>
 
-
+      <div class="pay-summary">
+        <div class="pay-summary-top">
+          <strong id="payPlanName" style="font-size:18px">START Pro</strong>
+          <span class="pay-summary-price" id="payPlanPrice">490 ₽ / мес</span>
+        </div>
+        <p class="setting-sub" id="payPlanDesc" style="margin:8px 0 0">Подписка для гостей активируется после оплаты. Бесплатный доступ ко всем тарифам доступен только владельцу в режиме разработчика.</p>
+      </div>
 
       <div class="settings-group">
-
-        <div class="setting-row col owner-box">
-
-          <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap">
-
-            <div>
-
-              <div class="setting-title">Режим владельца сайта</div>
-
-              <div class="setting-sub" id="ownerStatusText">Открывает безлимитный тариф Studio и полный доступ ко всем разделам</div>
-
-            </div>
-
-            <span class="owner-tag" id="ownerBadge">Гость</span>
-
-          </div>
-
-          <div class="owner-row-form" id="ownerLoginForm">
-
-            <input class="field-input" id="ownerPinInput" type="password" maxlength="32" placeholder="Введите PIN-код владельца (по умолчанию 7777)">
-
-            <button class="btn sm primary" type="button" id="ownerLoginBtn">Войти как владелец</button>
-
-          </div>
-
-          <div id="ownerActiveActions" style="display:none;margin-top:10px;gap:8px;flex-wrap:wrap">
-
-            <button class="btn sm" type="button" id="ownerLogoutBtn">Выйти из режима владельца</button>
-
-          </div>
-
-        </div>
-
-
-
-        <div class="setting-row">
-
-          <div>
-
-            <div class="setting-title">Тема оформления</div>
-
-            <div class="setting-sub">Переключение между тёмным и светлым режимом</div>
-
-          </div>
-
-          <div class="seg-group">
-
-            <button class="seg-btn" type="button" data-set-theme="dark">🌙 Тёмная</button>
-
-            <button class="seg-btn" type="button" data-set-theme="light">☀️ Светлая</button>
-
-          </div>
-
-        </div>
-
-
-
-        <div class="setting-row">
-
-          <div>
-
-            <div class="setting-title">Текущий тариф ИИ</div>
-
-            <div class="setting-sub" id="modalPlanDesc">START Free — базовый доступ</div>
-
-          </div>
-
-          <a class="btn sm" href="#subscriptions" id="modalJumpPlans">Изменить тариф</a>
-
-        </div>
-
-
-
-        <div class="setting-row">
-
-          <div>
-
-            <div class="setting-title">Показывать счётчики на разделах</div>
-
-            <div class="setting-sub">Отображать количество открытых и всех задач на карточках</div>
-
-          </div>
-
-          <label class="toggle-switch">
-
-            <input type="checkbox" id="toggleBadges" checked>
-
-            <span>Вкл</span>
-
-          </label>
-
-        </div>
-
-
-
-        <div class="setting-row">
-
-          <div>
-
-            <div class="setting-title">Автоотправка при разборе с ИИ</div>
-
-            <div class="setting-sub">Сразу отправлять вопрос в чат по кнопке «Разобрать с ИИ»</div>
-
-          </div>
-
-          <label class="toggle-switch">
-
-            <input type="checkbox" id="toggleAutoSend" checked>
-
-            <span>Вкл</span>
-
-          </label>
-
-        </div>
-
-
-
         <div class="setting-row col">
-
-          <div>
-
-            <div class="setting-title">Стиль ответов ассистента</div>
-
-            <div class="setting-sub">Добавляет уточнение к запросу перед отправкой в ИИ</div>
-
+          <div class="setting-title">Как подключить подписку</div>
+          <div class="setting-sub">
+            Для оформления платного доступа отправьте заявку с выбранным тарифом (<strong>START Pro</strong> или <strong>START Studio</strong>) — после подтверждения оплаты вам будет выдан ключ активации.
           </div>
-
-          <div class="seg-group" id="replyStyleGroup">
-
-            <button class="seg-btn active" type="button" data-reply-style="balanced">Баланс</button>
-
-            <button class="seg-btn" type="button" data-reply-style="short">Короче и по делу</button>
-
-            <button class="seg-btn" type="button" data-reply-style="detailed">Подробно с шагами</button>
-
+          <div class="actions" style="margin-top:12px">
+            <a class="btn sm primary" id="payRequestMail" href="mailto:hello@example.com?subject=Подписка%20START">Отправить заявку на оплату</a>
+            <button class="btn sm" type="button" id="payOpenDevBtn">Я разработчик — ввести код</button>
           </div>
-
         </div>
-
       </div>
-
-
 
       <div class="modal-foot">
-
-        <button class="btn sm" type="button" id="resetAllDataBtn">Сбросить данные сайта</button>
-
-        <button class="btn sm primary" type="button" id="settingsDoneBtn">Готово</button>
-
+        <span class="setting-sub">Гостям без оплаты доступен тариф START Free</span>
+        <button class="btn sm" type="button" id="payCancelBtn">Закрыть</button>
       </div>
-
     </div>
-
   </div>
 
+  <!-- ---------- Модальное окно настроек и режима разработчика ---------- -->
+  <div class="modal-backdrop" id="settingsModal" hidden role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3 id="settingsTitle">⚙️ Настройки и режим разработчика</h3>
+        <button class="close-btn" type="button" id="settingsCloseBtn" aria-label="Закрыть настройки">✕</button>
+      </div>
 
+      <div class="settings-group">
+        <div class="setting-row col dev-box">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap">
+            <div>
+              <div class="setting-title">Режим разработчика (Dev Mode)</div>
+              <div class="setting-sub" id="devStatusText">Для гостя подписки Pro и Studio платные. Войдите в режим разработчика, чтобы использовать все тарифы бесплатно.</div>
+            </div>
+            <span class="dev-tag" id="devBadge">Гость</span>
+          </div>
+          <div class="dev-row-form" id="devLoginForm">
+            <input class="field-input" id="devPinInput" type="password" maxlength="32" placeholder="Код разработчика (по умолчанию 7777)">
+            <button class="btn sm primary" type="button" id="devLoginBtn">Войти в режим разработчика</button>
+          </div>
+          <div id="devActiveActions" style="display:none;margin-top:10px;gap:8px;flex-wrap:wrap">
+            <button class="btn sm" type="button" id="devLogoutBtn">Выйти из режима разработчика</button>
+          </div>
+        </div>
+
+        <div class="setting-row">
+          <div>
+            <div class="setting-title">Тема оформления</div>
+            <div class="setting-sub">Переключение между тёмным и светлым режимом</div>
+          </div>
+          <div class="seg-group">
+            <button class="seg-btn" type="button" data-set-theme="dark">🌙 Тёмная</button>
+            <button class="seg-btn" type="button" data-set-theme="light">☀️ Светлая</button>
+          </div>
+        </div>
+
+        <div class="setting-row">
+          <div>
+            <div class="setting-title">Текущий статус доступа</div>
+            <div class="setting-sub" id="modalPlanDesc">START Free — базовый доступ для гостя</div>
+          </div>
+          <a class="btn sm" href="#subscriptions" id="modalJumpPlans">К тарифам</a>
+        </div>
+
+        <div class="setting-row">
+          <div>
+            <div class="setting-title">Показывать счётчики на разделах</div>
+            <div class="setting-sub">Отображать количество открытых и всех задач на карточках</div>
+          </div>
+          <label class="toggle-switch">
+            <input type="checkbox" id="toggleBadges" checked>
+            <span>Вкл</span>
+          </label>
+        </div>
+
+        <div class="setting-row">
+          <div>
+            <div class="setting-title">Автоотправка при разборе с ИИ</div>
+            <div class="setting-sub">Сразу отправлять вопрос в чат по кнопке «Разобрать с ИИ»</div>
+          </div>
+          <label class="toggle-switch">
+            <input type="checkbox" id="toggleAutoSend" checked>
+            <span>Вкл</span>
+          </label>
+        </div>
+
+        <div class="setting-row col">
+          <div>
+            <div class="setting-title">Стиль ответов ассистента</div>
+            <div class="setting-sub">Добавляет уточнение к запросу перед отправкой в ИИ</div>
+          </div>
+          <div class="seg-group" id="replyStyleGroup">
+            <button class="seg-btn active" type="button" data-reply-style="balanced">Баланс</button>
+            <button class="seg-btn" type="button" data-reply-style="short">Короче и по делу</button>
+            <button class="seg-btn" type="button" data-reply-style="detailed">Подробно с шагами</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="modal-foot">
+        <button class="btn sm" type="button" id="resetAllDataBtn">Сбросить данные сайта</button>
+        <button class="btn sm primary" type="button" id="settingsDoneBtn">Готово</button>
+      </div>
+    </div>
+  </div>
 
   <script>
-
     // ================== НАСТРОЙКИ ==================
-
     const AI_API_URL = "https://start-ai.timur-908755.workers.dev/api/chat";
-
     const REQUEST_TIMEOUT_MS = 35000;
-
-    const OWNER_PIN = "7777";
-
+    const DEV_PIN = "7777"; // Поменяй на свой секретный код разработчика
     const STORAGE_KEY = "start-chat-history";
-
     const PROJECTS_STORAGE_KEY = "start-projects-workspace-v1";
-
     const THEME_KEY = "start-theme";
-
-    const PLAN_STORAGE_KEY = "start-ai-plan-v1";
-
+    const PLAN_STORAGE_KEY = "start-ai-plan-v2";
     const SETTINGS_STORAGE_KEY = "start-site-settings-v1";
-
-    const OWNER_STORAGE_KEY = "start-owner-unlocked-v1";
-
-
+    const DEV_STORAGE_KEY = "start-dev-mode-v1";
 
     const PLANS = {
-
       free: {
-
         id: "free",
-
         name: "START Free",
-
-        chip: "Тариф: START Free",
-
+        paid: false,
+        priceText: "0 ₽",
+        periodText: "/ навсегда",
+        chipGuest: "Тариф: START Free (Гость)",
+        chipDev: "Тариф: START Free (Dev · Бесплатно)",
         heroBadge: "START / FREE",
-
-        heroSub: "Базовый доступ к проектам и ИИ",
-
+        heroSub: "Базовый доступ для гостя",
         limit: 15,
-
-        desc: "START Free — 0 ₽/мес · до 15 сообщений за сессию"
-
+        desc: "START Free — бесплатный базовый тариф (до 15 запросов)"
       },
-
       pro: {
-
         id: "pro",
-
         name: "START Pro",
-
-        chip: "Тариф: START Pro",
-
+        paid: true,
+        priceText: "490 ₽",
+        periodText: "/ мес",
+        chipGuest: "Тариф: START Pro",
+        chipDev: "Тариф: START Pro (Dev · Бесплатно)",
         heroBadge: "START / PRO",
-
-        heroSub: "Расширенный режим для проектов и кода",
-
+        heroSub: "Расширенный режим разработчика",
         limit: 100,
-
-        desc: "START Pro — 490 ₽/мес · до 100 сообщений за сессию"
-
+        desc: "START Pro — 490 ₽/мес для гостей (бесплатно в режиме разработчика)"
       },
-
       studio: {
-
         id: "studio",
-
         name: "START Studio",
-
-        chip: "Тариф: START Studio",
-
-        heroBadge: "START / STUDIO",
-
-        heroSub: "Максимум возможностей для разработки",
-
+        paid: true,
+        priceText: "1 290 ₽",
+        periodText: "/ мес",
+        chipGuest: "Тариф: START Studio",
+        chipDev: "Тариф: START Studio (Dev · Бесплатно)",
+        heroBadge: "START / DEV STUDIO",
+        heroSub: "Все подписки разблокированы бесплатно",
         limit: null,
-
-        desc: "START Studio — 1 290 ₽/мес · безлимитный счётчик сессии"
-
+        desc: "START Studio — 1 290 ₽/мес для гостей (бесплатно в режиме разработчика)"
       }
-
     };
-
-
 
     const DEFAULT_SETTINGS = {
-
       showBadges: true,
-
       autoSendAi: true,
-
       replyStyle: "balanced"
-
     };
-
-
 
     const SECTION_META = {
-
       ideas: {
-
         eyebrow: "Раздел · Новые идеи",
-
         title: "Новые идеи",
-
         desc: "Фиксируй задумки, отмечай готовые и отправляй любую идею в ИИ-ассистент для проработки.",
-
         placeholderTitle: "Новая идея (например: бот для заметок)",
-
         placeholderNote: "Зачем нужна и какой первый шаг?"
-
       },
-
       dev: {
-
         eyebrow: "Раздел · Разработка",
-
         title: "Разработка",
-
         desc: "Веди список сайтов, утилит и модулей, отслеживай прогресс и собирай план реализации с ИИ.",
-
         placeholderTitle: "Проект или задача (например: страница портфолио)",
-
         placeholderNote: "Стек, ссылка или следующий этап"
-
       },
-
       experiments: {
-
         eyebrow: "Раздел · Эксперименты",
-
         title: "Эксперименты",
-
         desc: "Тестируй новые инструменты, промпты и подходы, фиксируй выводы.",
-
         placeholderTitle: "Эксперимент (например: сравнить модели или поиск)",
-
         placeholderNote: "Что проверяем и какой ожидаем результат?"
-
       }
-
     };
-
-
 
     const DEFAULT_PROJECTS = {
-
       ideas: [
-
         {
-
           id: "seed-idea-1",
-
           title: "Быстрый трекер идей с разбором через ИИ",
-
           note: "Сохранять задумки в браузере и сразу получать план действий.",
-
           done: false
-
         }
-
       ],
-
       dev: [
-
         {
-
           id: "seed-dev-1",
-
           title: "Чат-ассистент START на Cloudflare Workers",
-
           note: "Подключены резервные модели и поиск через Tavily.",
-
           done: true
-
         }
-
       ],
-
       experiments: [
-
         {
-
           id: "seed-exp-1",
-
           title: "Проверка актуальных запросов с веб-поиском",
-
           note: "Тестировать новости, версии инструментов и краткие сводки.",
-
           done: false
-
         }
-
       ]
-
     };
 
-
-
     // ================== ЭЛЕМЕНТЫ ==================
-
     const chatLog = document.getElementById("chatLog");
-
     const form = document.getElementById("chatForm");
-
     const input = document.getElementById("messageInput");
-
     const statusEl = document.getElementById("chatStatus");
-
     const sendButton = document.getElementById("sendButton");
-
     const charCount = document.getElementById("charCount");
-
     const clearChatBtn = document.getElementById("clearChat");
-
     const quickPrompts = document.getElementById("quickPrompts");
-
     const themeToggle = document.getElementById("themeToggle");
-
     const burger = document.getElementById("burger");
-
     const mainNav = document.getElementById("mainNav");
-
     const toTop = document.getElementById("toTop");
-
     const orb = document.getElementById("orb");
 
-
-
     const sectionCards = document.getElementById("sectionCards");
-
     const workspacePanel = document.getElementById("workspacePanel");
-
     const closeWorkspaceBtn = document.getElementById("closeWorkspace");
-
     const wsEyebrow = document.getElementById("wsEyebrow");
-
     const wsTitle = document.getElementById("wsTitle");
-
     const wsDesc = document.getElementById("wsDesc");
-
     const itemForm = document.getElementById("itemForm");
-
     const itemTitleInput = document.getElementById("itemTitleInput");
-
     const itemNoteInput = document.getElementById("itemNoteInput");
-
     const itemsContainer = document.getElementById("itemsContainer");
 
-
-
     const activePlanChip = document.getElementById("activePlanChip");
-
     const quotaInfo = document.getElementById("quotaInfo");
-
     const heroPlanBadge = document.getElementById("heroPlanBadge");
-
     const heroPlanSub = document.getElementById("heroPlanSub");
-
     const plansGrid = document.getElementById("plansGrid");
 
-
+    const payModal = document.getElementById("payModal");
+    const payCloseBtn = document.getElementById("payCloseBtn");
+    const payCancelBtn = document.getElementById("payCancelBtn");
+    const payPlanName = document.getElementById("payPlanName");
+    const payPlanPrice = document.getElementById("payPlanPrice");
+    const payPlanDesc = document.getElementById("payPlanDesc");
+    const payRequestMail = document.getElementById("payRequestMail");
+    const payOpenDevBtn = document.getElementById("payOpenDevBtn");
 
     const settingsModal = document.getElementById("settingsModal");
-
     const settingsOpenBtn = document.getElementById("settingsOpenBtn");
-
     const heroSettingsBtn = document.getElementById("heroSettingsBtn");
-
     const footerSettingsBtn = document.getElementById("footerSettingsBtn");
-
     const settingsCloseBtn = document.getElementById("settingsCloseBtn");
-
     const settingsDoneBtn = document.getElementById("settingsDoneBtn");
-
     const modalPlanDesc = document.getElementById("modalPlanDesc");
-
     const modalJumpPlans = document.getElementById("modalJumpPlans");
-
     const toggleBadges = document.getElementById("toggleBadges");
-
     const toggleAutoSend = document.getElementById("toggleAutoSend");
-
     const replyStyleGroup = document.getElementById("replyStyleGroup");
-
     const resetAllDataBtn = document.getElementById("resetAllDataBtn");
 
+    const devBadge = document.getElementById("devBadge");
+    const devStatusText = document.getElementById("devStatusText");
+    const devLoginForm = document.getElementById("devLoginForm");
+    const devPinInput = document.getElementById("devPinInput");
+    const devLoginBtn = document.getElementById("devLoginBtn");
+    const devActiveActions = document.getElementById("devActiveActions");
+    const devLogoutBtn = document.getElementById("devLogoutBtn");
 
-
-    const ownerBadge = document.getElementById("ownerBadge");
-
-    const ownerStatusText = document.getElementById("ownerStatusText");
-
-    const ownerLoginForm = document.getElementById("ownerLoginForm");
-
-    const ownerPinInput = document.getElementById("ownerPinInput");
-
-    const ownerLoginBtn = document.getElementById("ownerLoginBtn");
-
-    const ownerActiveActions = document.getElementById("ownerActiveActions");
-
-    const ownerLogoutBtn = document.getElementById("ownerLogoutBtn");
-
-
-
-    // ================== СОСТОЯНИЕ НАСТРОЕК, ВЛАДЕЛЬЦА И ПОДПИСКИ ==================
-
-    let isOwner = loadOwnerState();
-
-    let currentPlan = isOwner ? "studio" : loadPlan();
-
+    // ================== СОСТОЯНИЕ РЕЖИМА РАЗРАБОТЧИКА И ПОДПИСКИ ==================
+    let isDevMode = loadDevMode();
+    let currentPlan = isDevMode ? loadPlan("studio") : "free";
     let siteSettings = loadSettings();
-
     let sessionMessagesCount = 0;
 
-
-
-    function loadOwnerState(){
-
+    function loadDevMode(){
       try{
-
         const params = new URLSearchParams(location.search);
-
-        if(params.get("owner") === OWNER_PIN){
-
-          localStorage.setItem(OWNER_STORAGE_KEY, "1");
-
+        if(params.get("dev") === DEV_PIN){
+          localStorage.setItem(DEV_STORAGE_KEY, "1");
           return true;
-
         }
-
-        return localStorage.getItem(OWNER_STORAGE_KEY) === "1";
-
+        return localStorage.getItem(DEV_STORAGE_KEY) === "1";
       }catch{
-
         return false;
-
       }
-
     }
 
-
-
-    function setOwnerState(active){
-
-      isOwner = Boolean(active);
-
+    function setDevMode(active){
+      isDevMode = Boolean(active);
       try{
-
-        if(isOwner) localStorage.setItem(OWNER_STORAGE_KEY, "1");
-
-        else localStorage.removeItem(OWNER_STORAGE_KEY);
-
+        if(isDevMode) localStorage.setItem(DEV_STORAGE_KEY, "1");
+        else localStorage.removeItem(DEV_STORAGE_KEY);
       }catch{}
 
-      if(isOwner){
-
+      if(isDevMode){
         currentPlan = "studio";
-
         savePlan("studio");
-
+      }else{
+        currentPlan = "free";
+        savePlan("free");
       }
-
-      renderOwnerUI();
-
+      renderDevUI();
       renderPlanUI();
-
     }
 
-
-
-    function renderOwnerUI(){
-
-      if(isOwner){
-
-        ownerBadge.textContent = "Владелец · Полный доступ";
-
-        ownerStatusText.textContent = "Активен безлимитный режим Studio и все возможности сайта разблокированы.";
-
-        ownerLoginForm.style.display = "none";
-
-        ownerActiveActions.style.display = "flex";
-
+    function renderDevUI(){
+      if(isDevMode){
+        devBadge.textContent = "Разработчик · Бесплатный доступ";
+        devStatusText.textContent = "Режим разработчика активен: все платные подписки (Pro и Studio) доступны бесплатно и без ограничений.";
+        devLoginForm.style.display = "none";
+        devActiveActions.style.display = "flex";
       }else{
-
-        ownerBadge.textContent = "Гость";
-
-        ownerStatusText.textContent = "Открывает безлимитный тариф Studio и полный доступ ко всем разделам.";
-
-        ownerLoginForm.style.display = "flex";
-
-        ownerActiveActions.style.display = "none";
-
+        devBadge.textContent = "Гость";
+        devStatusText.textContent = "Для гостя подписки Pro и Studio платные. Войдите в режим разработчика, чтобы использовать все тарифы бесплатно.";
+        devLoginForm.style.display = "flex";
+        devActiveActions.style.display = "none";
       }
-
     }
 
-
-
-    ownerLoginBtn.addEventListener("click", () => {
-
-      const pin = ownerPinInput.value.trim();
-
-      if(pin === OWNER_PIN){
-
-        ownerPinInput.value = "";
-
-        setOwnerState(true);
-
-        statusEl.textContent = "Режим владельца активирован — открыты все тарифы и безлимитный режим";
-
+    devLoginBtn.addEventListener("click", () => {
+      const pin = devPinInput.value.trim();
+      if(pin === DEV_PIN){
+        devPinInput.value = "";
+        setDevMode(true);
+        statusEl.textContent = "Режим разработчика включён — подписки Pro и Studio разблокированы бесплатно";
       }else{
-
-        statusEl.textContent = "Неверный PIN-код владельца";
-
+        statusEl.textContent = "Неверный код разработчика";
       }
-
     });
 
-
-
-    ownerPinInput.addEventListener("keydown", (e) => {
-
+    devPinInput.addEventListener("keydown", (e) => {
       if(e.key === "Enter"){
-
         e.preventDefault();
-
-        ownerLoginBtn.click();
-
+        devLoginBtn.click();
       }
-
     });
 
-
-
-    ownerLogoutBtn.addEventListener("click", () => {
-
-      setOwnerState(false);
-
-      statusEl.textContent = "Режим владельца выключен";
-
+    devLogoutBtn.addEventListener("click", () => {
+      setDevMode(false);
+      statusEl.textContent = "Вы вышли из режима разработчика. Активен гостевой тариф Free.";
     });
 
-
-
-    function loadPlan(){
-
+    function loadPlan(fallback = "free"){
       try{
-
         const saved = localStorage.getItem(PLAN_STORAGE_KEY);
-
-        return saved && PLANS[saved] ? saved : "free";
-
+        if(!saved || !PLANS[saved]) return fallback;
+        if(!isDevMode && PLANS[saved].paid) return "free";
+        return saved;
       }catch{
-
-        return "free";
-
+        return fallback;
       }
-
     }
-
-
 
     function savePlan(planKey){
-
       try{ localStorage.setItem(PLAN_STORAGE_KEY, planKey); }catch{}
-
     }
-
-
 
     function loadSettings(){
-
       try{
-
         const raw = localStorage.getItem(SETTINGS_STORAGE_KEY);
-
         if(!raw) return { ...DEFAULT_SETTINGS };
-
         const parsed = JSON.parse(raw);
-
         return {
-
           showBadges: parsed.showBadges !== undefined ? Boolean(parsed.showBadges) : true,
-
           autoSendAi: parsed.autoSendAi !== undefined ? Boolean(parsed.autoSendAi) : true,
-
           replyStyle: ["balanced", "short", "detailed"].includes(parsed.replyStyle) ? parsed.replyStyle : "balanced"
-
         };
-
       }catch{
-
         return { ...DEFAULT_SETTINGS };
-
       }
-
     }
-
-
 
     function saveSettings(){
-
       try{ localStorage.setItem(SETTINGS_STORAGE_KEY, JSON.stringify(siteSettings)); }catch{}
-
     }
-
-
 
     // ================== ТЕМА ==================
-
     function applyTheme(theme){
-
       document.documentElement.dataset.theme = theme;
-
       themeToggle.textContent = theme === "dark" ? "🌙" : "☀️";
-
       document.querySelectorAll("[data-set-theme]").forEach(btn => {
-
         btn.classList.toggle("active", btn.dataset.setTheme === theme);
-
       });
-
       try{ localStorage.setItem(THEME_KEY, theme); }catch{}
-
     }
-
     let savedTheme = "dark";
-
     try{ savedTheme = localStorage.getItem(THEME_KEY) || (matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark"); }catch{}
-
     applyTheme(savedTheme);
-
     themeToggle.addEventListener("click", () => applyTheme(document.documentElement.dataset.theme === "dark" ? "light" : "dark"));
 
+    // ================== ОКНО ПЛАТНОЙ ПОДПИСКИ ДЛЯ ГОСТЯ ==================
+    function openPayModal(planKey){
+      const plan = PLANS[planKey] || PLANS.pro;
+      payPlanName.textContent = plan.name;
+      payPlanPrice.textContent = `${plan.priceText} ${plan.periodText}`;
+      payPlanDesc.textContent = `Тариф «${plan.name}» для гостей стоит ${plan.priceText} ${plan.periodText}. Для разработчика сайта все тарифы бесплатны после входа в режим разработчика.`;
+      payRequestMail.href = `mailto:hello@example.com?subject=${encodeURIComponent("Оформление подписки " + plan.name)}`;
+      payModal.hidden = false;
+    }
 
+    function closePayModal(){
+      payModal.hidden = true;
+    }
+
+    payCloseBtn.addEventListener("click", closePayModal);
+    payCancelBtn.addEventListener("click", closePayModal);
+    payModal.addEventListener("click", (e) => {
+      if(e.target === payModal) closePayModal();
+    });
+    payOpenDevBtn.addEventListener("click", () => {
+      closePayModal();
+      openSettingsModal();
+      setTimeout(() => devPinInput.focus(), 50);
+    });
 
     // ================== МОДАЛКА НАСТРОЕК ==================
-
     function syncSettingsUI(){
-
       toggleBadges.checked = siteSettings.showBadges;
-
       toggleAutoSend.checked = siteSettings.autoSendAi;
-
       replyStyleGroup.querySelectorAll("[data-reply-style]").forEach(btn => {
-
         btn.classList.toggle("active", btn.dataset.replyStyle === siteSettings.replyStyle);
-
       });
-
       modalPlanDesc.textContent = PLANS[currentPlan].desc;
-
-      renderOwnerUI();
-
+      renderDevUI();
       updateCounts();
-
     }
-
-
 
     function openSettingsModal(){
-
       syncSettingsUI();
-
       settingsModal.hidden = false;
-
       settingsOpenBtn.classList.add("active");
-
     }
-
-
 
     function closeSettingsModal(){
-
       settingsModal.hidden = true;
-
       settingsOpenBtn.classList.remove("active");
-
     }
-
-
 
     settingsOpenBtn.addEventListener("click", () => {
-
       if(settingsModal.hidden) openSettingsModal();
-
       else closeSettingsModal();
-
     });
-
     heroSettingsBtn.addEventListener("click", openSettingsModal);
-
     footerSettingsBtn.addEventListener("click", openSettingsModal);
-
     settingsCloseBtn.addEventListener("click", closeSettingsModal);
-
     settingsDoneBtn.addEventListener("click", closeSettingsModal);
-
     modalJumpPlans.addEventListener("click", closeSettingsModal);
 
-
-
     settingsModal.addEventListener("click", (e) => {
-
       if(e.target === settingsModal) closeSettingsModal();
-
     });
-
     addEventListener("keydown", (e) => {
-
-      if(e.key === "Escape" && !settingsModal.hidden) closeSettingsModal();
-
+      if(e.key === "Escape"){
+        if(!payModal.hidden) closePayModal();
+        if(!settingsModal.hidden) closeSettingsModal();
+      }
     });
-
-
 
     document.querySelectorAll("[data-set-theme]").forEach(btn => {
-
       btn.addEventListener("click", () => applyTheme(btn.dataset.setTheme));
-
     });
-
-
 
     toggleBadges.addEventListener("change", () => {
-
       siteSettings.showBadges = toggleBadges.checked;
-
       saveSettings();
-
       updateCounts();
-
     });
-
-
 
     toggleAutoSend.addEventListener("change", () => {
-
       siteSettings.autoSendAi = toggleAutoSend.checked;
-
       saveSettings();
-
     });
-
-
 
     replyStyleGroup.addEventListener("click", (e) => {
-
       const btn = e.target.closest("[data-reply-style]");
-
       if(!btn) return;
-
       siteSettings.replyStyle = btn.dataset.replyStyle;
-
       saveSettings();
-
       syncSettingsUI();
-
     });
-
-
 
     resetAllDataBtn.addEventListener("click", () => {
-
-      if(!confirm("Сбросить историю чата, сохранённые разделы проектов, тариф и настройки сайта?")) return;
-
+      if(!confirm("Сбросить историю чата, сохранённые разделы проектов, режим разработчика и настройки сайта?")) return;
       try{
-
         localStorage.removeItem(STORAGE_KEY);
-
         localStorage.removeItem(PROJECTS_STORAGE_KEY);
-
         localStorage.removeItem(PLAN_STORAGE_KEY);
-
         localStorage.removeItem(SETTINGS_STORAGE_KEY);
-
-        localStorage.removeItem(OWNER_STORAGE_KEY);
-
+        localStorage.removeItem(DEV_STORAGE_KEY);
       }catch{}
-
       history = [];
-
       sessionMessagesCount = 0;
-
       projectsData = JSON.parse(JSON.stringify(DEFAULT_PROJECTS));
-
-      isOwner = false;
-
+      isDevMode = false;
       currentPlan = "free";
-
       siteSettings = { ...DEFAULT_SETTINGS };
-
       renderGreeting();
-
       renderWorkspace();
-
       renderPlanUI();
-
       syncSettingsUI();
-
       statusEl.textContent = "Данные сайта сброшены к исходным";
-
     });
-
-
 
     // ================== ПОДПИСКИ НА ИИ ==================
-
     function renderPlanUI(){
+      if(!isDevMode && PLANS[currentPlan] && PLANS[currentPlan].paid){
+        currentPlan = "free";
+      }
 
       const plan = PLANS[currentPlan] || PLANS.free;
+      activePlanChip.textContent = isDevMode ? plan.chipDev : plan.chipGuest;
+      heroPlanBadge.textContent = isDevMode ? "START / DEV" : plan.heroBadge;
+      heroPlanSub.textContent = isDevMode ? "Режим разработчика · всё бесплатно" : plan.heroSub;
+      modalPlanDesc.textContent = plan.desc;
 
-      const suffix = isOwner ? " · Владелец" : "";
-
-      activePlanChip.textContent = plan.chip + suffix;
-
-      heroPlanBadge.textContent = isOwner ? "START / OWNER" : plan.heroBadge;
-
-      heroPlanSub.textContent = isOwner ? "Полный доступ для владельца сайта" : plan.heroSub;
-
-      modalPlanDesc.textContent = plan.desc + suffix;
-
-
-
-      if(plan.limit === null || isOwner){
-
+      if(plan.limit === null || isDevMode){
         quotaInfo.textContent = `Отправлено в сессии: ${sessionMessagesCount} (без лимита)`;
-
       }else{
-
         quotaInfo.textContent = `Лимит сессии: ${sessionMessagesCount} / ${plan.limit}`;
-
       }
-
-
 
       plansGrid.querySelectorAll(".plan-card").forEach(card => {
-
         const key = card.dataset.plan;
-
+        const planMeta = PLANS[key];
         const isCurrent = key === currentPlan;
-
         card.classList.toggle("current", isCurrent);
 
-
-
         const badge = card.querySelector("[data-plan-badge]");
-
+        const priceEl = card.querySelector("[data-plan-price]");
         const selectBtn = card.querySelector("[data-select-plan]");
+        const noteEl = card.querySelector("[data-plan-note]");
 
-
+        if(priceEl && planMeta.paid){
+          if(isDevMode){
+            priceEl.innerHTML = `0 ₽ <span>/ бесплатно (Dev)</span>`;
+          }else{
+            priceEl.innerHTML = `${planMeta.priceText} <span>${planMeta.periodText}</span>`;
+          }
+        }
 
         if(isCurrent){
-
-          if(badge) badge.textContent = isOwner ? "Владелец" : "Активен";
-
+          if(badge) badge.textContent = isDevMode ? "Dev · Активен" : "Активен";
           if(selectBtn){
-
             selectBtn.textContent = "Текущий тариф ✓";
-
             selectBtn.disabled = true;
-
           }
-
+          if(noteEl){
+            noteEl.textContent = isDevMode ? "Бесплатно в режиме разработчика" : "";
+          }
         }else{
+          if(selectBtn) selectBtn.disabled = false;
 
-          if(badge){
-
-            badge.textContent = key === "free" ? "Базовый" : key === "pro" ? "Популярный" : "Для проектов";
-
+          if(!planMeta.paid){
+            if(badge) badge.textContent = "Бесплатно";
+            if(selectBtn) selectBtn.textContent = "Выбрать Free";
+            if(noteEl) noteEl.textContent = "";
+          }else if(isDevMode){
+            if(badge) badge.textContent = "Dev · Бесплатно";
+            if(selectBtn) selectBtn.textContent = `Включить ${planMeta.name} бесплатно`;
+            if(noteEl) noteEl.textContent = "Доступно бесплатно в режиме разработчика";
+          }else{
+            if(badge) badge.textContent = `${planMeta.priceText} / мес`;
+            if(selectBtn) selectBtn.textContent = `Оформить за ${planMeta.priceText}/мес`;
+            if(noteEl) noteEl.textContent = "Платная подписка для гостей";
           }
-
-          if(selectBtn){
-
-            selectBtn.textContent = key === "free" ? "Перейти на Free" : key === "pro" ? "Подключить Pro" : "Подключить Studio";
-
-            selectBtn.disabled = false;
-
-          }
-
         }
-
       });
-
     }
-
-
 
     plansGrid.addEventListener("click", (e) => {
-
       const btn = e.target.closest("[data-select-plan]");
-
       if(!btn) return;
-
       const key = btn.dataset.selectPlan;
+      const planMeta = PLANS[key];
+      if(!planMeta) return;
 
-      if(!PLANS[key]) return;
+      if(planMeta.paid && !isDevMode){
+        openPayModal(key);
+        return;
+      }
 
       currentPlan = key;
-
       savePlan(key);
-
       renderPlanUI();
-
-      statusEl.textContent = `Активирован тариф «${PLANS[key].name}»`;
-
+      statusEl.textContent = isDevMode
+        ? `Включён тариф «${planMeta.name}» (бесплатно в режиме разработчика)`
+        : `Активирован тариф «${planMeta.name}»`;
     });
-
-
 
     // ================== МОБИЛЬНОЕ МЕНЮ ==================
-
     burger.addEventListener("click", () => mainNav.classList.toggle("open"));
-
     mainNav.querySelectorAll("a").forEach(a => a.addEventListener("click", () => mainNav.classList.remove("open")));
 
-
-
     // ================== ПОЯВЛЕНИЕ СЕКЦИЙ ==================
-
     const io = new IntersectionObserver(entries => entries.forEach(e => { if(e.isIntersecting){ e.target.classList.add("visible"); io.unobserve(e.target);} }), {threshold:.12});
-
     document.querySelectorAll(".reveal").forEach(el => io.observe(el));
 
-
-
     // ================== КНОПКА НАВЕРХ + ПАРАЛЛАКС ==================
-
     addEventListener("scroll", () => toTop.classList.toggle("show", scrollY > 500), {passive:true});
-
     toTop.addEventListener("click", () => scrollTo({top:0, behavior:"smooth"}));
-
     addEventListener("mousemove", e => {
-
       if(!orb || innerWidth < 760) return;
-
       const x = (e.clientX / innerWidth - .5) * 18, y = (e.clientY / innerHeight - .5) * 18;
-
       orb.style.translate = x + "px " + y + "px";
-
     }, {passive:true});
 
-
-
     // ================== РАЗДЕЛЫ ПРОЕКТОВ ==================
-
     let activeSection = null;
-
     let projectsData = loadProjects();
 
-
-
     function loadProjects(){
-
       try{
-
         const raw = localStorage.getItem(PROJECTS_STORAGE_KEY);
-
         if(!raw) return JSON.parse(JSON.stringify(DEFAULT_PROJECTS));
-
         const parsed = JSON.parse(raw);
-
         return {
-
           ideas: Array.isArray(parsed.ideas) ? parsed.ideas : [...DEFAULT_PROJECTS.ideas],
-
           dev: Array.isArray(parsed.dev) ? parsed.dev : [...DEFAULT_PROJECTS.dev],
-
           experiments: Array.isArray(parsed.experiments) ? parsed.experiments : [...DEFAULT_PROJECTS.experiments]
-
         };
-
       }catch{
-
         return JSON.parse(JSON.stringify(DEFAULT_PROJECTS));
-
       }
-
     }
-
-
 
     function saveProjects(){
-
       try{ localStorage.setItem(PROJECTS_STORAGE_KEY, JSON.stringify(projectsData)); }catch{}
-
     }
-
-
 
     function updateCounts(){
-
       ["ideas", "dev", "experiments"].forEach(key => {
-
         const badge = document.getElementById("count-" + key);
-
         if(!badge) return;
-
         badge.hidden = !siteSettings.showBadges;
-
         const list = projectsData[key] || [];
-
         const openCount = list.filter(item => !item.done).length;
-
         badge.textContent = list.length ? `${openCount}/${list.length}` : "0";
-
       });
-
     }
-
-
 
     function renderWorkspace(){
-
       updateCounts();
-
       sectionCards.querySelectorAll(".card").forEach(card => {
-
         card.classList.toggle("active", card.dataset.section === activeSection);
-
       });
-
       document.querySelectorAll("[data-ws-tab]").forEach(tab => {
-
         tab.classList.toggle("active", tab.dataset.wsTab === activeSection);
-
       });
-
-
 
       if(!activeSection || !SECTION_META[activeSection]){
-
         workspacePanel.hidden = true;
-
         return;
-
       }
-
-
 
       const meta = SECTION_META[activeSection];
-
       workspacePanel.hidden = false;
-
       wsEyebrow.textContent = meta.eyebrow;
-
       wsTitle.textContent = meta.title;
-
       wsDesc.textContent = meta.desc;
-
       itemTitleInput.placeholder = meta.placeholderTitle;
-
       itemNoteInput.placeholder = meta.placeholderNote;
 
-
-
       const list = projectsData[activeSection] || [];
-
       itemsContainer.innerHTML = "";
 
-
-
       if(!list.length){
-
         const empty = document.createElement("div");
-
         empty.className = "empty-state";
-
         empty.textContent = "В этом разделе пока нет записей. Добавь первую выше.";
-
         itemsContainer.appendChild(empty);
-
         return;
-
       }
-
-
 
       const wrapper = document.createElement("div");
-
       wrapper.className = "items-list";
 
-
-
       list.forEach(item => {
-
         const row = document.createElement("div");
-
         row.className = "item-row" + (item.done ? " done" : "");
 
-
-
         const main = document.createElement("div");
-
         main.className = "item-main";
 
-
-
         const checkbox = document.createElement("input");
-
         checkbox.type = "checkbox";
-
         checkbox.className = "item-check";
-
         checkbox.checked = Boolean(item.done);
-
         checkbox.setAttribute("aria-label", "Отметить выполнение: " + item.title);
-
         checkbox.addEventListener("change", () => {
-
           item.done = checkbox.checked;
-
           saveProjects();
-
           renderWorkspace();
-
         });
-
-
 
         const textBox = document.createElement("div");
-
         const titleEl = document.createElement("div");
-
         titleEl.className = "item-title";
-
         titleEl.textContent = item.title;
-
         textBox.appendChild(titleEl);
 
-
-
         if(item.note){
-
           const noteEl = document.createElement("div");
-
           noteEl.className = "item-note";
-
           noteEl.textContent = item.note;
-
           textBox.appendChild(noteEl);
-
         }
-
-
 
         main.appendChild(checkbox);
-
         main.appendChild(textBox);
 
-
-
         const btns = document.createElement("div");
-
         btns.className = "item-btns";
 
-
-
         const aiBtn = document.createElement("button");
-
         aiBtn.type = "button";
-
         aiBtn.className = "btn sm";
-
         aiBtn.textContent = "✦ Разобрать с ИИ";
-
         aiBtn.addEventListener("click", () => sendItemToAssistant(meta.title, item));
 
-
-
         const delBtn = document.createElement("button");
-
         delBtn.type = "button";
-
         delBtn.className = "btn sm";
-
         delBtn.textContent = "Удалить";
-
         delBtn.addEventListener("click", () => {
-
           projectsData[activeSection] = projectsData[activeSection].filter(x => x.id !== item.id);
-
           saveProjects();
-
           renderWorkspace();
-
         });
 
-
-
         btns.appendChild(aiBtn);
-
         btns.appendChild(delBtn);
 
-
-
         row.appendChild(main);
-
         row.appendChild(btns);
-
         wrapper.appendChild(row);
-
       });
-
-
 
       itemsContainer.appendChild(wrapper);
-
     }
-
-
 
     function openSection(sectionKey, shouldScroll = false){
-
       if(!SECTION_META[sectionKey]) return;
-
       if(activeSection === sectionKey && !workspacePanel.hidden && !shouldScroll){
-
         activeSection = null;
-
         renderWorkspace();
-
         return;
-
       }
-
       activeSection = sectionKey;
-
       renderWorkspace();
-
       if(shouldScroll){
-
         workspacePanel.scrollIntoView({ behavior: "smooth", block: "nearest" });
-
       }
-
       itemTitleInput.focus();
-
     }
-
-
 
     sectionCards.addEventListener("click", (e) => {
-
       const card = e.target.closest(".card[data-section]");
-
       if(!card) return;
-
       openSection(card.dataset.section, false);
-
     });
-
-
 
     document.querySelectorAll("[data-ws-tab]").forEach(tab => {
-
       tab.addEventListener("click", () => openSection(tab.dataset.wsTab, false));
-
     });
-
-
 
     closeWorkspaceBtn.addEventListener("click", () => {
-
       activeSection = null;
-
       renderWorkspace();
-
     });
-
-
 
     itemForm.addEventListener("submit", (e) => {
-
       e.preventDefault();
-
       if(!activeSection) return;
-
       const title = itemTitleInput.value.trim();
-
       const note = itemNoteInput.value.trim();
-
       if(!title) return;
 
-
-
       projectsData[activeSection].unshift({
-
         id: "item-" + Date.now() + "-" + Math.random().toString(36).slice(2, 7),
-
         title,
-
         note,
-
         done: false
-
       });
-
       saveProjects();
-
       itemTitleInput.value = "";
-
       itemNoteInput.value = "";
-
       renderWorkspace();
-
       itemTitleInput.focus();
-
     });
 
-
-
     function sendItemToAssistant(sectionName, item){
-
       const promptParts = [
-
         `Разбери пункт из раздела «${sectionName}»: «${item.title}».`
-
       ];
-
       if(item.note) promptParts.push(`Заметка: ${item.note}.`);
-
       promptParts.push("Предложи краткий пошаговый план действий и полезные советы.");
 
-
-
       input.value = promptParts.join(" ");
-
       charCount.textContent = input.value.length + " / 2000";
-
       document.getElementById("assistant").scrollIntoView({ behavior: "smooth", block: "start" });
-
       if(siteSettings.autoSendAi){
-
         setTimeout(() => {
-
           if(!input.disabled) form.requestSubmit();
-
         }, 250);
-
       }else{
-
         statusEl.textContent = "Вопрос подставлен в поле ввода — нажми «Отправить»";
-
         input.focus();
-
       }
-
     }
 
-
-
-    renderOwnerUI();
-
+    renderDevUI();
     renderPlanUI();
-
     updateCounts();
 
-
-
     // ================== БЕЗОПАСНЫЙ РЕНДЕР ССЫЛОК ==================
-
     function renderRichText(container, text){
-
-      const pattern = /\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)|(https?:\/\/[^\s<>()]+)/g;
-
+      const pattern = /\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)|\((https?:\/\/[^\s)]+)\)|(https?:\/\/[^\s<>()]+)/g;
       let lastIndex = 0;
-
       let match;
-
       while((match = pattern.exec(text)) !== null){
-
         if(match.index > lastIndex){
-
           container.appendChild(document.createTextNode(text.slice(lastIndex, match.index)));
-
         }
-
-        const label = match[1] || match[3];
-
-        const href = match[2] || match[3];
-
+        const label = match[1] || match[3] || match[4];
+        const href = match[2] || match[3] || match[4];
         const a = document.createElement("a");
-
         a.href = href;
-
         a.textContent = label;
-
         a.target = "_blank";
-
         a.rel = "noopener noreferrer";
-
         container.appendChild(a);
-
         lastIndex = pattern.lastIndex;
-
       }
-
       if(lastIndex < text.length){
-
         container.appendChild(document.createTextNode(text.slice(lastIndex)));
-
       }
-
     }
 
-
-
     // ================== ЧАТ ==================
-
     let history = [];
-
     try{ history = JSON.parse(localStorage.getItem(STORAGE_KEY)) || []; }catch{ history = []; }
-
-
 
     function saveHistory(){ try{ localStorage.setItem(STORAGE_KEY, JSON.stringify(history.slice(-20))); }catch{} }
 
-
-
     function makeRow(text, who){
-
       const row = document.createElement("div");
-
       row.className = "bubble-row " + (who === "user" ? "user-row" : "bot-row");
-
       const b = document.createElement("div");
-
       b.className = "bubble " + who;
-
       if(who === "bot"){
-
         renderRichText(b, text);
-
       }else{
-
         b.textContent = text;
-
       }
-
       row.appendChild(b);
-
       if(who === "bot" && navigator.clipboard){
-
         const c = document.createElement("button");
-
         c.className = "copy-btn"; c.type = "button"; c.textContent = "копировать";
-
         c.addEventListener("click", () => { navigator.clipboard.writeText(text); c.textContent = "скопировано"; setTimeout(() => c.textContent = "копировать", 1500); });
-
         row.appendChild(c);
-
       }
-
       return row;
-
     }
-
-
 
     function addBubble(text, who){ chatLog.appendChild(makeRow(text, who)); chatLog.scrollTop = chatLog.scrollHeight; }
 
-
-
     function renderGreeting(){
-
       chatLog.innerHTML = "";
-
       addBubble("Привет! Я ИИ-ассистент START. Могу ответить на вопросы или найти свежую информацию в интернете.", "bot");
-
       history.forEach(m => addBubble(m.content, m.role === "user" ? "user" : "bot"));
-
     }
-
-
 
     function showTyping(){
-
       const t = document.createElement("div");
-
       t.className = "typing"; t.id = "typing";
-
       t.innerHTML = "<i></i><i></i><i></i>";
-
       chatLog.appendChild(t); chatLog.scrollTop = chatLog.scrollHeight;
-
     }
-
     function hideTyping(){ const t = document.getElementById("typing"); if(t) t.remove(); }
 
-
-
     function setLoading(is){
-
       input.disabled = is;
-
       sendButton.disabled = is;
-
       quickPrompts.querySelectorAll("button").forEach(btn => btn.disabled = is);
-
       if(!is) input.focus();
-
     }
-
-
 
     function buildOutboundMessage(rawMessage){
-
       if(siteSettings.replyStyle === "short"){
-
         return rawMessage + "\n\n(Ответь максимально кратко и по делу.)";
-
       }
-
       if(siteSettings.replyStyle === "detailed"){
-
         return rawMessage + "\n\n(Дай подробный ответ с пошаговыми пунктами.)";
-
       }
-
       return rawMessage;
-
     }
 
-
-
     renderGreeting();
-
     input.addEventListener("input", () => charCount.textContent = input.value.length + " / 2000");
 
-
-
     clearChatBtn.addEventListener("click", () => {
-
       history = []; saveHistory(); renderGreeting();
-
       statusEl.textContent = "Чат очищен";
-
     });
-
-
 
     quickPrompts.addEventListener("click", (e) => {
-
       const btn = e.target.closest(".chip-btn");
-
       if(!btn || input.disabled) return;
-
       input.value = btn.dataset.prompt || "";
-
       charCount.textContent = input.value.length + " / 2000";
-
       form.requestSubmit();
-
     });
-
-
 
     form.addEventListener("submit", async (event) => {
-
       event.preventDefault();
-
       const message = input.value.trim();
-
       if(!message || input.disabled) return;
 
-
-
       const plan = PLANS[currentPlan] || PLANS.free;
-
-      if(!isOwner && plan.limit !== null && sessionMessagesCount >= plan.limit){
-
-        statusEl.textContent = `Достигнут лимит сессии для тарифа ${plan.name}. Переключи тариф ниже или войди в режим владельца.`;
-
+      if(!isDevMode && plan.limit !== null && sessionMessagesCount >= plan.limit){
+        statusEl.textContent = `Лимит бесплатного тарифа Free исчерпан (${plan.limit} запросов). Оформите платную подписку или войдите в режим разработчика.`;
         return;
-
       }
-
-
 
       if(AI_API_URL.includes("PASTE_YOUR")){
-
         statusEl.textContent = "ИИ ещё не подключён: сначала опубликуй Worker start-ai и вставь его адрес в файл сайта.";
-
         return;
-
       }
-
-
 
       const outboundContent = buildOutboundMessage(message);
-
       addBubble(message, "user");
-
       history.push({role:"user", content:outboundContent});
-
       saveHistory();
-
       sessionMessagesCount += 1;
-
       renderPlanUI();
 
-
-
       input.value = ""; charCount.textContent = "0 / 2000";
-
       setLoading(true);
-
       statusEl.textContent = "ИИ анализирует запрос и ищет информацию…";
-
       showTyping();
 
-
-
       const controller = new AbortController();
-
       const timeoutId = setTimeout(() => controller.abort(), REQUEST_TIMEOUT_MS);
 
-
-
       try{
-
         const response = await fetch(AI_API_URL, {
-
           method:"POST",
-
           headers:{ "Content-Type":"application/json" },
-
           body: JSON.stringify({ messages: history.slice(-10) }),
-
           signal: controller.signal
-
         });
-
         const contentType = response.headers.get("content-type") || "";
-
         const data = contentType.includes("application/json") ? await response.json() : null;
-
         if(!response.ok) throw new Error((data && data.error) || ("Ошибка сервера: HTTP " + response.status));
-
         if(!data) throw new Error("Сервер вернул не JSON-ответ. Проверь адрес Worker.");
 
-
-
         const answer = data.response || "Не удалось получить ответ.";
-
         hideTyping();
-
         addBubble(answer, "bot");
-
         history.push({role:"assistant", content:answer});
-
         saveHistory();
-
         statusEl.textContent = "Готово";
-
       }catch(error){
-
         hideTyping();
-
         history.pop(); saveHistory();
-
         sessionMessagesCount = Math.max(0, sessionMessagesCount - 1);
-
         renderPlanUI();
-
         if(error.name === "AbortError"){
-
           addBubble("ИИ долго не отвечает. Попробуй ещё раз.", "bot");
-
           statusEl.textContent = "Превышено время ожидания";
-
         }else{
-
           addBubble("Не удалось связаться с ИИ. Проверь адрес Worker и его настройки.", "bot");
-
           statusEl.textContent = error.message || "Ошибка соединения";
-
         }
-
       }finally{
-
         clearTimeout(timeoutId);
-
         setLoading(false);
-
       }
-
     });
-
   </script>
-
 </body>
-
 </html>
