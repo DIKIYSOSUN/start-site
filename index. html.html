@@ -1,0 +1,400 @@
+<!doctype html>
+<html lang="ru" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b1220">
+  <meta name="description" content="START — личное пространство, проекты и ИИ-ассистент.">
+  <meta property="og:title" content="START — личный сайт">
+  <meta property="og:description" content="Мои проекты, идеи и ИИ-ассистент в одном месте.">
+  <meta property="og:type" content="website">
+  <title>START — личный сайт</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='42' fill='%237cddc3'/%3E%3C/svg%3E">
+  <style>
+    :root{
+      --bg:#0b1220;--bg2:#233c55;--panel:#121e31;--text:#f4f7fb;--muted:#aab8ca;
+      --accent:#7cddc3;--accent2:#9db5ff;--line:#ffffff20;--shadow:0 12px 40px #00000055;
+      --user-bg:#245448;--bot-bg:#1b2c40;
+    }
+    [data-theme="light"]{
+      --bg:#f2f6fb;--bg2:#d3e3f5;--panel:#ffffff;--text:#101a2a;--muted:#5a6b80;
+      --accent:#0e9d7c;--accent2:#3b5bdb;--line:#101a2a18;--shadow:0 12px 40px #3b5bdb1c;
+      --user-bg:#0e9d7c;--bot-bg:#ffffff;
+    }
+    *{box-sizing:border-box}html{scroll-behavior:smooth}
+    body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:radial-gradient(ellipse at 80% 0%,var(--bg2) 0,transparent 38%),var(--bg);color:var(--text);line-height:1.6;transition:background .4s,color .4s}
+    a{color:inherit;text-decoration:none}.wrap{width:min(1080px,calc(100% - 40px));margin:auto}
+    ::selection{background:var(--accent);color:#092019}
+
+    /* ---------- Header ---------- */
+    header{position:sticky;top:0;z-index:50;backdrop-filter:blur(14px);background:color-mix(in srgb,var(--bg) 72%,transparent);border-bottom:1px solid var(--line)}
+    .header-in{display:flex;align-items:center;justify-content:space-between;padding:16px 0;gap:16px}
+    .logo{font-weight:850;letter-spacing:.08em;font-size:20px}.logo span{color:var(--accent)}
+    nav{display:flex;gap:22px;color:var(--muted);font-size:14px;flex-wrap:wrap}
+    nav a{position:relative;padding:4px 0;transition:color .2s}
+    nav a::after{content:"";position:absolute;left:0;bottom:0;width:0;height:2px;background:var(--accent);border-radius:2px;transition:width .25s}
+    nav a:hover{color:var(--accent)}nav a:hover::after{width:100%}
+    .header-actions{display:flex;gap:10px;align-items:center}
+    .icon-btn{background:var(--panel);border:1px solid var(--line);color:var(--text);width:40px;height:40px;border-radius:12px;cursor:pointer;font-size:17px;display:grid;place-items:center;transition:.2s}
+    .icon-btn:hover{border-color:var(--accent);transform:translateY(-1px)}
+    .burger{display:none}
+
+    /* ---------- Hero ---------- */
+    .hero{padding:90px 0 80px;display:grid;grid-template-columns:1.2fr .8fr;gap:48px;align-items:center}
+    .eyebrow{color:var(--accent);font-weight:750;text-transform:uppercase;letter-spacing:.16em;font-size:12px}
+    h1{font-size:clamp(42px,7vw,76px);line-height:1.02;letter-spacing:-.05em;margin:18px 0}
+    h1 .grad{background:linear-gradient(90deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent}
+    .lead{font-size:18px;color:var(--muted);max-width:590px}
+    .actions{display:flex;gap:14px;flex-wrap:wrap;margin-top:30px}
+    .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 19px;border-radius:12px;font-weight:750;border:1px solid var(--line);transition:.2s;cursor:pointer;font-size:15px;color:var(--text);background:transparent}
+    .primary{background:var(--accent);color:#092019;border-color:var(--accent)}
+    [data-theme="light"] .primary{color:#fff}
+    .btn:hover{transform:translateY(-2px);box-shadow:var(--shadow)}
+    .btn:active{transform:translateY(0)}
+    .btn:disabled{opacity:.55;cursor:default;transform:none;box-shadow:none}
+    .visual{min-height:340px;border:1px solid var(--line);border-radius:28px;background:linear-gradient(145deg,#1c3447,#111b2b 70%);padding:24px;position:relative;overflow:hidden}
+    [data-theme="light"] .visual{background:linear-gradient(145deg,#dbeafe,#ffffff 70%)}
+    .orb{position:absolute;width:210px;height:210px;border-radius:50%;background:linear-gradient(135deg,var(--accent),var(--accent2));right:12%;top:18%;box-shadow:0 0 90px color-mix(in srgb,var(--accent) 35%,transparent);animation:float 6s ease-in-out infinite;will-change:transform}
+    .orb-ring{position:absolute;width:300px;height:300px;border:1px dashed var(--line);border-radius:50%;right:calc(12% - 45px);top:calc(18% - 45px);animation:spin 40s linear infinite}
+    @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-16px)}}
+    @keyframes spin{to{transform:rotate(360deg)}}
+    .mini-card{position:absolute;left:24px;bottom:24px;background:#0b1423d9;border:1px solid var(--line);border-radius:16px;padding:16px 18px;backdrop-filter:blur(12px);animation:float 7s ease-in-out infinite reverse}
+    [data-theme="light"] .mini-card{background:#ffffffe6}
+    .mini-card strong{display:block;font-size:24px}.mini-card small{color:var(--muted)}
+
+    /* ---------- Sections ---------- */
+    section{padding:56px 0}
+    .section-title{font-size:30px;letter-spacing:-.03em;margin:0 0 10px}.sub{color:var(--muted);margin:0 0 26px}
+    .reveal{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s ease}
+    .reveal.visible{opacity:1;transform:none}
+
+    .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+    .card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:24px;transition:.25s;position:relative;overflow:hidden}
+    .card::before{content:"";position:absolute;inset:0;background:linear-gradient(135deg,color-mix(in srgb,var(--accent) 14%,transparent),transparent 60%);opacity:0;transition:opacity .3s}
+    .card:hover{transform:translateY(-6px);border-color:color-mix(in srgb,var(--accent) 55%,var(--line));box-shadow:var(--shadow)}
+    .card:hover::before{opacity:1}
+    .icon{font-size:26px}.card h3{margin:12px 0 6px}.card p{color:var(--muted);margin:0}
+
+    /* ---------- Chat ---------- */
+    .ai-panel{background:linear-gradient(145deg,#142b36,#121e31 70%);border:1px solid color-mix(in srgb,var(--accent) 28%,var(--line));border-radius:22px;padding:22px;box-shadow:var(--shadow)}
+    [data-theme="light"] .ai-panel{background:linear-gradient(145deg,#e8f4f0,#ffffff 70%)}
+    .chat-log{height:320px;overflow-y:auto;display:flex;flex-direction:column;gap:12px;padding:12px 4px;margin-bottom:14px;scrollbar-width:thin;scrollbar-color:var(--accent) transparent}
+    .chat-log::-webkit-scrollbar{width:6px}.chat-log::-webkit-scrollbar-thumb{background:var(--accent);border-radius:3px}
+    .bubble{max-width:88%;padding:12px 15px;border-radius:16px;white-space:pre-wrap;overflow-wrap:anywhere;animation:pop .25s ease;line-height:1.5}
+    @keyframes pop{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+    .bot{background:var(--bot-bg);border:1px solid var(--line);align-self:flex-start;border-bottom-left-radius:4px}
+    .bot a{color:var(--accent);text-decoration:underline;text-underline-offset:3px;word-break:break-word}
+    .bot a:hover{opacity:.85}
+    .user{background:var(--user-bg);color:#f4fffb;align-self:flex-end;border-bottom-right-radius:4px}
+    [data-theme="light"] .user{color:#fff}
+    .bubble-row{display:flex;flex-direction:column;max-width:88%;align-self:flex-start}
+    .bubble-row.user-row{align-self:flex-end;align-items:flex-end}
+    .copy-btn{background:none;border:none;color:var(--muted);font-size:11px;cursor:pointer;padding:3px 6px;border-radius:6px;opacity:0;transition:.2s}
+    .bubble-row:hover .copy-btn{opacity:1}
+    .copy-btn:hover{color:var(--accent);background:var(--line)}
+    .typing{display:flex;gap:5px;padding:14px 16px;background:var(--bot-bg);border:1px solid var(--line);border-radius:16px;align-self:flex-start;border-bottom-left-radius:4px}
+    .typing i{width:7px;height:7px;border-radius:50%;background:var(--muted);animation:blink 1.2s infinite}
+    .typing i:nth-child(2){animation-delay:.2s}.typing i:nth-child(3){animation-delay:.4s}
+    @keyframes blink{0%,80%,100%{opacity:.25;transform:translateY(0)}40%{opacity:1;transform:translateY(-4px)}}
+    .quick-prompts{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+    .chip-btn{background:color-mix(in srgb,var(--bg) 55%,transparent);border:1px solid var(--line);color:var(--muted);font-size:12px;padding:6px 12px;border-radius:999px;cursor:pointer;transition:.2s;font-family:inherit}
+    .chip-btn:hover{border-color:var(--accent);color:var(--text);transform:translateY(-1px)}
+    .chip-btn:disabled{opacity:.5;cursor:default;transform:none}
+    .chat-form{display:flex;gap:10px}
+    .chat-form input{flex:1;min-width:0;background:color-mix(in srgb,var(--bg) 65%,transparent);color:var(--text);border:1px solid var(--line);border-radius:12px;padding:14px;font:inherit;transition:border-color .2s,outline-color .2s}
+    .chat-form input:focus{outline:2px solid var(--accent);border-color:transparent}
+    .chat-toolbar{display:flex;justify-content:space-between;align-items:center;margin:8px 2px 0;gap:10px}
+    .hint,.status{font-size:13px;color:var(--muted)}.status{min-height:20px}
+    .link-btn{background:none;border:none;color:var(--muted);font-size:13px;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+    .link-btn:hover{color:var(--accent)}
+    .char-count{font-size:12px;color:var(--muted);text-align:right;margin-top:4px}
+
+    .cta{background:linear-gradient(110deg,#173d42,#1c2d49);border:1px solid var(--line);border-radius:24px;padding:34px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+    [data-theme="light"] .cta{background:linear-gradient(110deg,#d8f3ec,#dbe4ff)}
+    footer{padding:30px 0 42px;color:var(--muted);font-size:13px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+
+    #toTop{position:fixed;right:22px;bottom:22px;width:44px;height:44px;border-radius:50%;background:var(--accent);color:#092019;border:none;font-size:20px;cursor:pointer;opacity:0;pointer-events:none;transition:.3s;z-index:40;box-shadow:var(--shadow)}
+    [data-theme="light"] #toTop{color:#fff}
+    #toTop.show{opacity:1;pointer-events:auto}
+    #toTop:hover{transform:translateY(-3px)}
+
+    @media(max-width:760px){
+      nav{position:fixed;inset:64px 16px auto;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px;flex-direction:column;gap:4px;box-shadow:var(--shadow);opacity:0;pointer-events:none;transform:translateY(-8px);transition:.25s;z-index:49}
+      nav.open{opacity:1;pointer-events:auto;transform:none}
+      nav a{padding:10px 12px;border-radius:10px}
+      nav a:hover{background:var(--line)}
+      .burger{display:grid}
+      .hero{grid-template-columns:1fr;padding:52px 0}.visual{min-height:250px}
+      .cards{grid-template-columns:1fr}.cta{align-items:flex-start;flex-direction:column}
+      .chat-form{flex-direction:column}.chat-form .btn{width:100%}
+      .bubble{max-width:95%}.bubble-row{max-width:95%}
+    }
+    @media(max-width:430px){.wrap{width:min(100% - 28px,1080px)}.chat-log{height:280px}}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap header-in">
+      <a class="logo" href="#home">START<span>.</span></a>
+      <nav id="mainNav" aria-label="Основная навигация">
+        <a href="#home">Главная</a><a href="#projects">Мои проекты</a><a href="#assistant">ИИ-ассистент</a><a href="#contact">Контакты</a>
+      </nav>
+      <div class="header-actions">
+        <button class="icon-btn" id="themeToggle" title="Сменить тему" aria-label="Сменить тему">🌙</button>
+        <button class="icon-btn burger" id="burger" title="Меню" aria-label="Открыть меню">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero wrap" id="home">
+      <div>
+        <div class="eyebrow">Личное пространство · Большие идеи</div>
+        <h1>Превращай<br>идеи в <span class="grad">действия.</span></h1>
+        <p class="lead">Добро пожаловать на START — место для моих проектов, идей и полезных инструментов.</p>
+        <div class="actions"><a class="btn primary" href="#projects">Мои проекты</a><a class="btn" href="#assistant">Попробовать ИИ</a></div>
+      </div>
+      <div class="visual" aria-label="Абстрактная иллюстрация">
+        <div class="orb-ring"></div>
+        <div class="orb" id="orb"></div>
+        <div class="mini-card"><strong>START / 01</strong><small>Начни с простой идеи</small></div>
+      </div>
+    </section>
+
+    <section class="wrap reveal" id="projects">
+      <h2 class="section-title">Мои проекты</h2>
+      <p class="sub">Здесь будут собраны мои работы, эксперименты и новые идеи.</p>
+      <div class="cards">
+        <article class="card"><div class="icon">✦</div><h3>Новые идеи</h3><p>Место для задумок и планов, которые постепенно становятся реальностью.</p></article>
+        <article class="card"><div class="icon">⚡</div><h3>Разработка</h3><p>Сайты, инструменты и цифровые проекты.</p></article>
+        <article class="card"><div class="icon">◈</div><h3>Эксперименты</h3><p>Проверка интересных технологий и полезных решений.</p></article>
+      </div>
+    </section>
+
+    <section class="wrap reveal" id="assistant">
+      <h2 class="section-title">ИИ-ассистент START</h2>
+      <p class="sub">Задай вопрос — ассистент ответит прямо на сайте и при необходимости найдёт свежую информацию в сети.</p>
+      <div class="ai-panel">
+        <div class="chat-log" id="chatLog" aria-live="polite"></div>
+        <div class="quick-prompts" id="quickPrompts">
+          <button class="chip-btn" type="button" data-prompt="Какие главные новости в мире технологий сегодня?">🌐 Новости технологий</button>
+          <button class="chip-btn" type="button" data-prompt="Предложи 3 идеи простого пет-проекта на выходных">💡 Идеи для проекта</button>
+          <button class="chip-btn" type="button" data-prompt="Найди актуальную версию Node.js LTS и кратко расскажи, что нового">🔎 Проверить версию Node.js</button>
+        </div>
+        <form class="chat-form" id="chatForm">
+          <div style="flex:1;min-width:0">
+            <input id="messageInput" type="text" maxlength="2000" placeholder="Напиши свой вопрос..." autocomplete="off" required>
+            <div class="char-count" id="charCount">0 / 2000</div>
+          </div>
+          <button class="btn primary" id="sendButton" type="submit">Отправить</button>
+        </form>
+        <div class="chat-toolbar">
+          <span class="status" id="chatStatus" role="status"></span>
+          <button class="link-btn" id="clearChat" type="button">Очистить чат</button>
+        </div>
+        <p class="hint">Ассистент работает на Cloudflare Workers AI с веб-поиском. История диалога сохраняется в вашем браузере.</p>
+      </div>
+    </section>
+
+    <section class="wrap reveal" id="contact">
+      <div class="cta"><div><div class="eyebrow">Связь</div><h2 style="margin:6px 0 0">Есть идея? Давай воплотим.</h2></div><a class="btn primary" href="mailto:hello@example.com">Написать</a></div>
+    </section>
+  </main>
+
+  <footer class="wrap"><span>© 2026 START. Личный сайт.</span><span>Сделано с нуля ✦</span></footer>
+  <button id="toTop" title="Наверх" aria-label="Наверх">↑</button>
+
+  <script>
+    // ================== НАСТРОЙКИ ==================
+    const AI_API_URL = "https://start-ai.timur-908755.workers.dev/api/chat";
+    const REQUEST_TIMEOUT_MS = 35000;
+    const STORAGE_KEY = "start-chat-history";
+    const THEME_KEY = "start-theme";
+
+    // ================== ЭЛЕМЕНТЫ ==================
+    const chatLog = document.getElementById("chatLog");
+    const form = document.getElementById("chatForm");
+    const input = document.getElementById("messageInput");
+    const statusEl = document.getElementById("chatStatus");
+    const sendButton = document.getElementById("sendButton");
+    const charCount = document.getElementById("charCount");
+    const clearChatBtn = document.getElementById("clearChat");
+    const quickPrompts = document.getElementById("quickPrompts");
+    const themeToggle = document.getElementById("themeToggle");
+    const burger = document.getElementById("burger");
+    const mainNav = document.getElementById("mainNav");
+    const toTop = document.getElementById("toTop");
+    const orb = document.getElementById("orb");
+
+    // ================== ТЕМА ==================
+    function applyTheme(theme){
+      document.documentElement.dataset.theme = theme;
+      themeToggle.textContent = theme === "dark" ? "🌙" : "☀️";
+      try{ localStorage.setItem(THEME_KEY, theme); }catch{}
+    }
+    let savedTheme = "dark";
+    try{ savedTheme = localStorage.getItem(THEME_KEY) || (matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark"); }catch{}
+    applyTheme(savedTheme);
+    themeToggle.addEventListener("click", () => applyTheme(document.documentElement.dataset.theme === "dark" ? "light" : "dark"));
+
+    // ================== МОБИЛЬНОЕ МЕНЮ ==================
+    burger.addEventListener("click", () => mainNav.classList.toggle("open"));
+    mainNav.querySelectorAll("a").forEach(a => a.addEventListener("click", () => mainNav.classList.remove("open")));
+
+    // ================== ПОЯВЛЕНИЕ СЕКЦИЙ ==================
+    const io = new IntersectionObserver(entries => entries.forEach(e => { if(e.isIntersecting){ e.target.classList.add("visible"); io.unobserve(e.target);} }), {threshold:.12});
+    document.querySelectorAll(".reveal").forEach(el => io.observe(el));
+
+    // ================== КНОПКА НАВЕРХ + ПАРАЛЛАКС ==================
+    addEventListener("scroll", () => toTop.classList.toggle("show", scrollY > 500), {passive:true});
+    toTop.addEventListener("click", () => scrollTo({top:0, behavior:"smooth"}));
+    addEventListener("mousemove", e => {
+      if(!orb || innerWidth < 760) return;
+      const x = (e.clientX / innerWidth - .5) * 18, y = (e.clientY / innerHeight - .5) * 18;
+      orb.style.translate = x + "px " + y + "px";
+    }, {passive:true});
+
+    // ================== БЕЗОПАСНЫЙ РЕНДЕР ССЫЛОК ==================
+    function renderRichText(container, text){
+      const pattern = /\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)|(https?:\/\/[^\s<>()]+)/g;
+      let lastIndex = 0;
+      let match;
+      while((match = pattern.exec(text)) !== null){
+        if(match.index > lastIndex){
+          container.appendChild(document.createTextNode(text.slice(lastIndex, match.index)));
+        }
+        const label = match[1] || match[3];
+        const href = match[2] || match[3];
+        const a = document.createElement("a");
+        a.href = href;
+        a.textContent = label;
+        a.target = "_blank";
+        a.rel = "noopener noreferrer";
+        container.appendChild(a);
+        lastIndex = pattern.lastIndex;
+      }
+      if(lastIndex < text.length){
+        container.appendChild(document.createTextNode(text.slice(lastIndex)));
+      }
+    }
+
+    // ================== ЧАТ ==================
+    let history = [];
+    try{ history = JSON.parse(localStorage.getItem(STORAGE_KEY)) || []; }catch{ history = []; }
+
+    function saveHistory(){ try{ localStorage.setItem(STORAGE_KEY, JSON.stringify(history.slice(-20))); }catch{} }
+
+    function makeRow(text, who){
+      const row = document.createElement("div");
+      row.className = "bubble-row " + (who === "user" ? "user-row" : "bot-row");
+      const b = document.createElement("div");
+      b.className = "bubble " + who;
+      if(who === "bot"){
+        renderRichText(b, text);
+      }else{
+        b.textContent = text;
+      }
+      row.appendChild(b);
+      if(who === "bot" && navigator.clipboard){
+        const c = document.createElement("button");
+        c.className = "copy-btn"; c.type = "button"; c.textContent = "копировать";
+        c.addEventListener("click", () => { navigator.clipboard.writeText(text); c.textContent = "скопировано"; setTimeout(() => c.textContent = "копировать", 1500); });
+        row.appendChild(c);
+      }
+      return row;
+    }
+
+    function addBubble(text, who){ chatLog.appendChild(makeRow(text, who)); chatLog.scrollTop = chatLog.scrollHeight; }
+
+    function renderGreeting(){
+      chatLog.innerHTML = "";
+      addBubble("Привет! Я ИИ-ассистент START. Могу ответить на вопросы или найти свежую информацию в интернете.", "bot");
+      history.forEach(m => addBubble(m.content, m.role === "user" ? "user" : "bot"));
+    }
+
+    function showTyping(){
+      const t = document.createElement("div");
+      t.className = "typing"; t.id = "typing";
+      t.innerHTML = "<i></i><i></i><i></i>";
+      chatLog.appendChild(t); chatLog.scrollTop = chatLog.scrollHeight;
+    }
+    function hideTyping(){ const t = document.getElementById("typing"); if(t) t.remove(); }
+
+    function setLoading(is){
+      input.disabled = is;
+      sendButton.disabled = is;
+      quickPrompts.querySelectorAll("button").forEach(btn => btn.disabled = is);
+      if(!is) input.focus();
+    }
+
+    renderGreeting();
+    input.addEventListener("input", () => charCount.textContent = input.value.length + " / 2000");
+
+    clearChatBtn.addEventListener("click", () => {
+      history = []; saveHistory(); renderGreeting();
+      statusEl.textContent = "Чат очищен";
+    });
+
+    quickPrompts.addEventListener("click", (e) => {
+      const btn = e.target.closest(".chip-btn");
+      if(!btn || input.disabled) return;
+      input.value = btn.dataset.prompt || "";
+      charCount.textContent = input.value.length + " / 2000";
+      form.requestSubmit();
+    });
+
+    form.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      const message = input.value.trim();
+      if(!message || input.disabled) return;
+      if(AI_API_URL.includes("PASTE_YOUR")){
+        statusEl.textContent = "ИИ ещё не подключён: сначала опубликуй Worker start-ai и вставь его адрес в файл сайта.";
+        return;
+      }
+      addBubble(message, "user");
+      history.push({role:"user", content:message});
+      saveHistory();
+      input.value = ""; charCount.textContent = "0 / 2000";
+      setLoading(true);
+      statusEl.textContent = "ИИ анализирует запрос и ищет информацию…";
+      showTyping();
+
+      const controller = new AbortController();
+      const timeoutId = setTimeout(() => controller.abort(), REQUEST_TIMEOUT_MS);
+
+      try{
+        const response = await fetch(AI_API_URL, {
+          method:"POST",
+          headers:{ "Content-Type":"application/json" },
+          body: JSON.stringify({ messages: history.slice(-10) }),
+          signal: controller.signal
+        });
+        const contentType = response.headers.get("content-type") || "";
+        const data = contentType.includes("application/json") ? await response.json() : null;
+        if(!response.ok) throw new Error((data && data.error) || ("Ошибка сервера: HTTP " + response.status));
+        if(!data) throw new Error("Сервер вернул не JSON-ответ. Проверь адрес Worker.");
+
+        const answer = data.response || "Не удалось получить ответ.";
+        hideTyping();
+        addBubble(answer, "bot");
+        history.push({role:"assistant", content:answer});
+        saveHistory();
+        statusEl.textContent = "Готово";
+      }catch(error){
+        hideTyping();
+        history.pop(); saveHistory();
+        if(error.name === "AbortError"){
+          addBubble("ИИ долго не отвечает. Попробуй ещё раз.", "bot");
+          statusEl.textContent = "Превышено время ожидания";
+        }else{
+          addBubble("Не удалось связаться с ИИ. Проверь адрес Worker и его настройки.", "bot");
+          statusEl.textContent = error.message || "Ошибка соединения";
+        }
+      }finally{
+        clearTimeout(timeoutId);
+        setLoading(false);
+      }
+    });
+  </script>
+</body>
+</html>
