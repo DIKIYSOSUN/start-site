@@ -348,6 +348,14 @@
 
     .setting-row.col{flex-direction:column;align-items:stretch}
 
+    .setting-row.owner-box{border-color:color-mix(in srgb,var(--accent) 42%,var(--line));background:linear-gradient(145deg,color-mix(in srgb,var(--accent) 10%,var(--panel)),color-mix(in srgb,var(--bg) 45%,var(--panel)))}
+
+    .owner-row-form{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+
+    .owner-row-form input{flex:1;min-width:140px}
+
+    .owner-tag{display:inline-flex;align-items:center;gap:6px;padding:3px 9px;border-radius:999px;font-size:11px;font-weight:800;background:color-mix(in srgb,var(--accent) 18%,transparent);color:var(--accent);border:1px solid color-mix(in srgb,var(--accent) 45%,transparent)}
+
     .setting-title{font-weight:700;font-size:14px}
 
     .setting-sub{color:var(--muted);font-size:12px;margin-top:2px}
@@ -612,7 +620,7 @@
 
         <div class="ai-top-bar">
 
-          <span class="plan-pill" id="activePlanChip">Тариф: Старт (Free)</span>
+          <span class="plan-pill" id="activePlanChip">Тариф: START Free</span>
 
           <div class="ai-meta-controls">
 
@@ -832,6 +840,40 @@
 
       <div class="settings-group">
 
+        <div class="setting-row col owner-box">
+
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap">
+
+            <div>
+
+              <div class="setting-title">Режим владельца сайта</div>
+
+              <div class="setting-sub" id="ownerStatusText">Открывает безлимитный тариф Studio и полный доступ ко всем разделам</div>
+
+            </div>
+
+            <span class="owner-tag" id="ownerBadge">Гость</span>
+
+          </div>
+
+          <div class="owner-row-form" id="ownerLoginForm">
+
+            <input class="field-input" id="ownerPinInput" type="password" maxlength="32" placeholder="Введите PIN-код владельца (по умолчанию 7777)">
+
+            <button class="btn sm primary" type="button" id="ownerLoginBtn">Войти как владелец</button>
+
+          </div>
+
+          <div id="ownerActiveActions" style="display:none;margin-top:10px;gap:8px;flex-wrap:wrap">
+
+            <button class="btn sm" type="button" id="ownerLogoutBtn">Выйти из режима владельца</button>
+
+          </div>
+
+        </div>
+
+
+
         <div class="setting-row">
 
           <div>
@@ -962,6 +1004,8 @@
 
     const REQUEST_TIMEOUT_MS = 35000;
 
+    const OWNER_PIN = "7777";
+
     const STORAGE_KEY = "start-chat-history";
 
     const PROJECTS_STORAGE_KEY = "start-projects-workspace-v1";
@@ -971,6 +1015,8 @@
     const PLAN_STORAGE_KEY = "start-ai-plan-v1";
 
     const SETTINGS_STORAGE_KEY = "start-site-settings-v1";
+
+    const OWNER_STORAGE_KEY = "start-owner-unlocked-v1";
 
 
 
@@ -1238,13 +1284,159 @@
 
 
 
-    // ================== СОСТОЯНИЕ НАСТРОЕК И ПОДПИСКИ ==================
+    const ownerBadge = document.getElementById("ownerBadge");
 
-    let currentPlan = loadPlan();
+    const ownerStatusText = document.getElementById("ownerStatusText");
+
+    const ownerLoginForm = document.getElementById("ownerLoginForm");
+
+    const ownerPinInput = document.getElementById("ownerPinInput");
+
+    const ownerLoginBtn = document.getElementById("ownerLoginBtn");
+
+    const ownerActiveActions = document.getElementById("ownerActiveActions");
+
+    const ownerLogoutBtn = document.getElementById("ownerLogoutBtn");
+
+
+
+    // ================== СОСТОЯНИЕ НАСТРОЕК, ВЛАДЕЛЬЦА И ПОДПИСКИ ==================
+
+    let isOwner = loadOwnerState();
+
+    let currentPlan = isOwner ? "studio" : loadPlan();
 
     let siteSettings = loadSettings();
 
     let sessionMessagesCount = 0;
+
+
+
+    function loadOwnerState(){
+
+      try{
+
+        const params = new URLSearchParams(location.search);
+
+        if(params.get("owner") === OWNER_PIN){
+
+          localStorage.setItem(OWNER_STORAGE_KEY, "1");
+
+          return true;
+
+        }
+
+        return localStorage.getItem(OWNER_STORAGE_KEY) === "1";
+
+      }catch{
+
+        return false;
+
+      }
+
+    }
+
+
+
+    function setOwnerState(active){
+
+      isOwner = Boolean(active);
+
+      try{
+
+        if(isOwner) localStorage.setItem(OWNER_STORAGE_KEY, "1");
+
+        else localStorage.removeItem(OWNER_STORAGE_KEY);
+
+      }catch{}
+
+      if(isOwner){
+
+        currentPlan = "studio";
+
+        savePlan("studio");
+
+      }
+
+      renderOwnerUI();
+
+      renderPlanUI();
+
+    }
+
+
+
+    function renderOwnerUI(){
+
+      if(isOwner){
+
+        ownerBadge.textContent = "Владелец · Полный доступ";
+
+        ownerStatusText.textContent = "Активен безлимитный режим Studio и все возможности сайта разблокированы.";
+
+        ownerLoginForm.style.display = "none";
+
+        ownerActiveActions.style.display = "flex";
+
+      }else{
+
+        ownerBadge.textContent = "Гость";
+
+        ownerStatusText.textContent = "Открывает безлимитный тариф Studio и полный доступ ко всем разделам.";
+
+        ownerLoginForm.style.display = "flex";
+
+        ownerActiveActions.style.display = "none";
+
+      }
+
+    }
+
+
+
+    ownerLoginBtn.addEventListener("click", () => {
+
+      const pin = ownerPinInput.value.trim();
+
+      if(pin === OWNER_PIN){
+
+        ownerPinInput.value = "";
+
+        setOwnerState(true);
+
+        statusEl.textContent = "Режим владельца активирован — открыты все тарифы и безлимитный режим";
+
+      }else{
+
+        statusEl.textContent = "Неверный PIN-код владельца";
+
+      }
+
+    });
+
+
+
+    ownerPinInput.addEventListener("keydown", (e) => {
+
+      if(e.key === "Enter"){
+
+        e.preventDefault();
+
+        ownerLoginBtn.click();
+
+      }
+
+    });
+
+
+
+    ownerLogoutBtn.addEventListener("click", () => {
+
+      setOwnerState(false);
+
+      statusEl.textContent = "Режим владельца выключен";
+
+    });
 
 
 
@@ -1355,6 +1547,8 @@
       });
 
       modalPlanDesc.textContent = PLANS[currentPlan].desc;
+
+      renderOwnerUI();
 
       updateCounts();
 
@@ -1478,6 +1672,8 @@
 
         localStorage.removeItem(SETTINGS_STORAGE_KEY);
 
+        localStorage.removeItem(OWNER_STORAGE_KEY);
+
       }catch{}
 
       history = [];
@@ -1485,6 +1681,8 @@
       sessionMessagesCount = 0;
 
       projectsData = JSON.parse(JSON.stringify(DEFAULT_PROJECTS));
+
+      isOwner = false;
 
       currentPlan = "free";
 
@@ -1510,17 +1708,19 @@
 
       const plan = PLANS[currentPlan] || PLANS.free;
 
-      activePlanChip.textContent = plan.chip;
+      const suffix = isOwner ? " · Владелец" : "";
 
-      heroPlanBadge.textContent = plan.heroBadge;
+      activePlanChip.textContent = plan.chip + suffix;
 
-      heroPlanSub.textContent = plan.heroSub;
+      heroPlanBadge.textContent = isOwner ? "START / OWNER" : plan.heroBadge;
 
-      modalPlanDesc.textContent = plan.desc;
+      heroPlanSub.textContent = isOwner ? "Полный доступ для владельца сайта" : plan.heroSub;
+
+      modalPlanDesc.textContent = plan.desc + suffix;
 
 
 
-      if(plan.limit === null){
+      if(plan.limit === null || isOwner){
 
         quotaInfo.textContent = `Отправлено в сессии: ${sessionMessagesCount} (без лимита)`;
 
@@ -1550,7 +1750,7 @@
 
         if(isCurrent){
 
-          if(badge) badge.textContent = "Активен";
+          if(badge) badge.textContent = isOwner ? "Владелец" : "Активен";
 
           if(selectBtn){
 
@@ -2048,6 +2248,8 @@
 
 
 
+    renderOwnerUI();
+
     renderPlanUI();
 
     updateCounts();
@@ -2264,9 +2466,9 @@
 
       const plan = PLANS[currentPlan] || PLANS.free;
 
-      if(plan.limit !== null && sessionMessagesCount >= plan.limit){
+      if(!isOwner && plan.limit !== null && sessionMessagesCount >= plan.limit){
 
-        statusEl.textContent = `Достигнут лимит сессии для тарифа ${plan.name}. Переключи тариф ниже или сбрось счётчик.`;
+        statusEl.textContent = `Достигнут лимит сессии для тарифа ${plan.name}. Переключи тариф ниже или войди в режим владельца.`;
 
         return;
 
