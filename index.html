@@ -207,7 +207,7 @@
   <script>
     // ================== НАСТРОЙКИ ==================
     const AI_API_URL = "https://start-ai.timur-908755.workers.dev/api/chat";
-    const REQUEST_TIMEOUT_MS = 35000;
+    const REQUEST_TIMEOUT_MS = 60000;
     const STORAGE_KEY = "start-chat-history";
     const THEME_KEY = "start-theme";
 
@@ -290,7 +290,7 @@
       const b = document.createElement("div");
       b.className = "bubble " + who;
       if(who === "bot"){
-        renderRichText(b, text);
+        renderRichText(b, String(text).replace(/\*\*/g, ""));
       }else{
         b.textContent = text;
       }
